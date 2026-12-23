@@ -170,18 +170,26 @@ function openCase(key) {
     <div class="case-block"><h4>Outcome</h4><p>${data.outcome}</p></div>
   `;
   caseBackdrop.hidden = false;
+  caseBackdrop.style.display = "flex";
 }
 
 function closeCase() {
-  if (caseBackdrop) caseBackdrop.hidden = true;
+  if (!caseBackdrop) return;
+  caseBackdrop.hidden = true;
+  caseBackdrop.style.display = "none";
 }
 
-document.querySelectorAll("[data-case]").forEach((btn) => {
-  btn.addEventListener("click", () => openCase(btn.getAttribute("data-case")));
-});
-document.getElementById("close-case")?.addEventListener("click", closeCase);
-caseBackdrop?.addEventListener("click", (e) => {
-  if (e.target === caseBackdrop) closeCase();
+document.addEventListener("click", (e) => {
+  const target = e.target;
+  if (!(target instanceof Element)) return;
+  const caseBtn = target.closest("[data-case]");
+  if (caseBtn) {
+    openCase(caseBtn.getAttribute("data-case"));
+    return;
+  }
+  if (target.id === "close-case" || target === caseBackdrop) {
+    closeCase();
+  }
 });
 
 // --- MINI KAFKA FAILOVER & LAG LAB ---
@@ -219,6 +227,32 @@ function renderLab() {
 document.getElementById("lab-produce")?.addEventListener("click", () => {
   labState.produced += 5;
   renderLab();
+
+// --- LIVE GITHUB REPOS (MILESTONE 3) ---
+async function loadGitHubRepos() {
+  const grid = document.getElementById("github-repos");
+  if (!grid) return;
+  try {
+    const res = await fetch("https://api.github.com/users/FutureHet/repos?sort=updated&per_page=4");
+    if (!res.ok) throw new Error("GitHub API unavailable");
+    const repos = await res.json();
+    if (!Array.isArray(repos) || !repos.length) throw new Error("No repos");
+    grid.innerHTML = repos
+      .map(
+        (r) => `
+      <a class="repo-card" href="${r.html_url}" target="_blank" rel="noreferrer">
+        <h4>${r.name} &#8599;</h4>
+        <p>${r.description ? r.description.slice(0, 95) : "Engineering repository"}</p>
+        <div class="repo-meta">${r.language || "Code"} &middot; &#9733; ${r.stargazers_count}</div>
+      </a>`
+      )
+      .join("");
+  } catch {
+    grid.innerHTML = `<a class="repo-card" href="https://github.com/FutureHet" target="_blank" rel="noreferrer"><h4>github.com/FutureHet &#8599;</h4><p>View repositories, commits, and open-source work on GitHub.</p></a>`;
+  }
+}
+
+loadGitHubRepos();
 });
 
 document.getElementById("lab-failover")?.addEventListener("click", () => {
@@ -233,6 +267,32 @@ document.getElementById("lab-failover")?.addEventListener("click", () => {
   survivors.forEach((b) => (b.leaderOf = []));
   allParts.forEach((p, idx) => survivors[idx % survivors.length].leaderOf.push(p));
   renderLab();
+
+// --- LIVE GITHUB REPOS (MILESTONE 3) ---
+async function loadGitHubRepos() {
+  const grid = document.getElementById("github-repos");
+  if (!grid) return;
+  try {
+    const res = await fetch("https://api.github.com/users/FutureHet/repos?sort=updated&per_page=4");
+    if (!res.ok) throw new Error("GitHub API unavailable");
+    const repos = await res.json();
+    if (!Array.isArray(repos) || !repos.length) throw new Error("No repos");
+    grid.innerHTML = repos
+      .map(
+        (r) => `
+      <a class="repo-card" href="${r.html_url}" target="_blank" rel="noreferrer">
+        <h4>${r.name} &#8599;</h4>
+        <p>${r.description ? r.description.slice(0, 95) : "Engineering repository"}</p>
+        <div class="repo-meta">${r.language || "Code"} &middot; &#9733; ${r.stargazers_count}</div>
+      </a>`
+      )
+      .join("");
+  } catch {
+    grid.innerHTML = `<a class="repo-card" href="https://github.com/FutureHet" target="_blank" rel="noreferrer"><h4>github.com/FutureHet &#8599;</h4><p>View repositories, commits, and open-source work on GitHub.</p></a>`;
+  }
+}
+
+loadGitHubRepos();
 });
 
 document.getElementById("lab-reset")?.addEventListener("click", () => {
@@ -246,13 +306,91 @@ document.getElementById("lab-reset")?.addEventListener("click", () => {
     consumed: 0
   };
   renderLab();
+
+// --- LIVE GITHUB REPOS (MILESTONE 3) ---
+async function loadGitHubRepos() {
+  const grid = document.getElementById("github-repos");
+  if (!grid) return;
+  try {
+    const res = await fetch("https://api.github.com/users/FutureHet/repos?sort=updated&per_page=4");
+    if (!res.ok) throw new Error("GitHub API unavailable");
+    const repos = await res.json();
+    if (!Array.isArray(repos) || !repos.length) throw new Error("No repos");
+    grid.innerHTML = repos
+      .map(
+        (r) => `
+      <a class="repo-card" href="${r.html_url}" target="_blank" rel="noreferrer">
+        <h4>${r.name} &#8599;</h4>
+        <p>${r.description ? r.description.slice(0, 95) : "Engineering repository"}</p>
+        <div class="repo-meta">${r.language || "Code"} &middot; &#9733; ${r.stargazers_count}</div>
+      </a>`
+      )
+      .join("");
+  } catch {
+    grid.innerHTML = `<a class="repo-card" href="https://github.com/FutureHet" target="_blank" rel="noreferrer"><h4>github.com/FutureHet &#8599;</h4><p>View repositories, commits, and open-source work on GitHub.</p></a>`;
+  }
+}
+
+loadGitHubRepos();
 });
 
 setInterval(() => {
   if (labState.consumed < labState.produced) {
     labState.consumed += 1;
     renderLab();
+
+// --- LIVE GITHUB REPOS (MILESTONE 3) ---
+async function loadGitHubRepos() {
+  const grid = document.getElementById("github-repos");
+  if (!grid) return;
+  try {
+    const res = await fetch("https://api.github.com/users/FutureHet/repos?sort=updated&per_page=4");
+    if (!res.ok) throw new Error("GitHub API unavailable");
+    const repos = await res.json();
+    if (!Array.isArray(repos) || !repos.length) throw new Error("No repos");
+    grid.innerHTML = repos
+      .map(
+        (r) => `
+      <a class="repo-card" href="${r.html_url}" target="_blank" rel="noreferrer">
+        <h4>${r.name} &#8599;</h4>
+        <p>${r.description ? r.description.slice(0, 95) : "Engineering repository"}</p>
+        <div class="repo-meta">${r.language || "Code"} &middot; &#9733; ${r.stargazers_count}</div>
+      </a>`
+      )
+      .join("");
+  } catch {
+    grid.innerHTML = `<a class="repo-card" href="https://github.com/FutureHet" target="_blank" rel="noreferrer"><h4>github.com/FutureHet &#8599;</h4><p>View repositories, commits, and open-source work on GitHub.</p></a>`;
+  }
+}
+
+loadGitHubRepos();
   }
 }, 450);
 
 renderLab();
+
+// --- LIVE GITHUB REPOS (MILESTONE 3) ---
+async function loadGitHubRepos() {
+  const grid = document.getElementById("github-repos");
+  if (!grid) return;
+  try {
+    const res = await fetch("https://api.github.com/users/FutureHet/repos?sort=updated&per_page=4");
+    if (!res.ok) throw new Error("GitHub API unavailable");
+    const repos = await res.json();
+    if (!Array.isArray(repos) || !repos.length) throw new Error("No repos");
+    grid.innerHTML = repos
+      .map(
+        (r) => `
+      <a class="repo-card" href="${r.html_url}" target="_blank" rel="noreferrer">
+        <h4>${r.name} &#8599;</h4>
+        <p>${r.description ? r.description.slice(0, 95) : "Engineering repository"}</p>
+        <div class="repo-meta">${r.language || "Code"} &middot; &#9733; ${r.stargazers_count}</div>
+      </a>`
+      )
+      .join("");
+  } catch {
+    grid.innerHTML = `<a class="repo-card" href="https://github.com/FutureHet" target="_blank" rel="noreferrer"><h4>github.com/FutureHet &#8599;</h4><p>View repositories, commits, and open-source work on GitHub.</p></a>`;
+  }
+}
+
+loadGitHubRepos();
