@@ -58,8 +58,9 @@
       </footer>
     </aside>
 
-    <!-- RIGHT SCROLLING COLUMN -->
+    <!-- RIGHT SCROLLING COLUMN (STRICTLY 01 -> 06, NO DUPLICATES) -->
     <main class="content">
+      <!-- 01 ABOUT -->
       <section id="about" class="section">
         <h2 class="section-label">About</h2>
         <p class="prose">
@@ -70,43 +71,7 @@
         </p>
       </section>
 
-      <section id="github-live" class="section">
-        <h2 class="section-label">Live from GitHub (FutureHet)</h2>
-        <div class="repo-grid" id="github-repos">
-          <div class="repo-card"><span class="card-meta">Loading repositories...</span></div>
-        </div>
-      </section>
-
-      <section id="writing" class="section">
-        <h2 class="section-label">Engineering Notes &amp; Writing</h2>
-
-        <article class="card">
-          <div class="card-meta">Architecture Note &middot; AI Systems</div>
-          <h3 class="card-title">Why Deterministic XBRL Beats LLM Math</h3>
-          <p class="prose-sm">
-            LLMs are great at explaining <em>why</em> revenue moved from 10-K/10-Q prose, but unreliable at computing margins or Q4 deltas. Separating deterministic XBRL math from LLM synthesis—and gating outputs with a numeric/citation validator—eliminates silent financial hallucinations.
-          </p>
-        </article>
-
-        <article class="card">
-          <div class="card-meta">Architecture Note &middot; Distributed Systems</div>
-          <h3 class="card-title">Zero-Disruption SOAP-to-REST Rollouts</h3>
-          <p class="prose-sm">
-            Migrating enterprise consumers off legacy SOAP services works best through versioned REST contracts, dual-running adapters, and incremental consumer cutovers rather than risky big-bang switches.
-          </p>
-        </article>
-
-        <article class="card">
-          <div class="card-meta">Published Article &middot; Algorithms</div>
-          <h3 class="card-title">
-            <a href="https://www.geeksforgeeks.org/" target="_blank" rel="noreferrer">Running Median &mdash; GeeksforGeeks &#8599;</a>
-          </h3>
-          <p class="prose-sm">
-            Algorithmic walkthrough and complexity analysis for maintaining a streaming median in O(log n) per insertion using balanced min/max heaps.
-          </p>
-        </article>
-      </section>
-
+      <!-- 02 EXPERIENCE -->
       <section id="experience" class="section">
         <h2 class="section-label">Experience</h2>
 
@@ -170,45 +135,9 @@
         </article>
       </section>
 
-      <section id="github-live" class="section">
-        <h2 class="section-label">Live from GitHub (FutureHet)</h2>
-        <div class="repo-grid" id="github-repos">
-          <div class="repo-card"><span class="card-meta">Loading repositories...</span></div>
-        </div>
-      </section>
-
-      <section id="writing" class="section">
-        <h2 class="section-label">Engineering Notes &amp; Writing</h2>
-
-        <article class="card">
-          <div class="card-meta">Architecture Note &middot; AI Systems</div>
-          <h3 class="card-title">Why Deterministic XBRL Beats LLM Math</h3>
-          <p class="prose-sm">
-            LLMs are great at explaining <em>why</em> revenue moved from 10-K/10-Q prose, but unreliable at computing margins or Q4 deltas. Separating deterministic XBRL math from LLM synthesis—and gating outputs with a numeric/citation validator—eliminates silent financial hallucinations.
-          </p>
-        </article>
-
-        <article class="card">
-          <div class="card-meta">Architecture Note &middot; Distributed Systems</div>
-          <h3 class="card-title">Zero-Disruption SOAP-to-REST Rollouts</h3>
-          <p class="prose-sm">
-            Migrating enterprise consumers off legacy SOAP services works best through versioned REST contracts, dual-running adapters, and incremental consumer cutovers rather than risky big-bang switches.
-          </p>
-        </article>
-
-        <article class="card">
-          <div class="card-meta">Published Article &middot; Algorithms</div>
-          <h3 class="card-title">
-            <a href="https://www.geeksforgeeks.org/" target="_blank" rel="noreferrer">Running Median &mdash; GeeksforGeeks &#8599;</a>
-          </h3>
-          <p class="prose-sm">
-            Algorithmic walkthrough and complexity analysis for maintaining a streaming median in O(log n) per insertion using balanced min/max heaps.
-          </p>
-        </article>
-      </section>
-
+      <!-- 03 PROJECTS & INTERACTIVE LAB -->
       <section id="projects" class="section">
-        <h2 class="section-label">Selected Engineering Projects</h2>
+        <h2 class="section-label">Projects &amp; Interactive Lab</h2>
 
         <article class="card">
           <div class="card-meta">2026 &middot; Open Source</div>
@@ -216,7 +145,7 @@
             <a href="https://github.com/FutureHet" target="_blank" rel="noreferrer">earnings-intel &mdash; Point-in-Time SEC Filing Intelligence &#8599;</a>
           </h3>
           <p class="prose-sm">
-            Deterministic XBRL financial metrics engine + hybrid RAG (`pgvector` + Postgres FTS + RRF + `bge-reranker-base`) with a strict numeric/citation validator and CI regression gate.
+            Deterministic XBRL financial metrics engine + hybrid RAG (<code>pgvector</code> + Postgres FTS + RRF + <code>bge-reranker-base</code>) with a strict numeric/citation validator and CI regression gate.
           </p>
           <div class="card-footer">
             <div class="tags">
@@ -226,12 +155,13 @@
           </div>
         </article>
 
-        <!-- LIVE INTERACTIVE WIDGET -->
         <article class="card lab-card">
-          <div class="card-meta">Interactive Lab &middot; Live Distributed Systems Demo</div>
-          <h3 class="card-title">Mini Kafka Failover &amp; Offset Lag Simulator</h3>
+          <div class="card-meta">2026 &middot; Interactive Lab &middot; Based on KafkaEngineSim</div>
+          <h3 class="card-title">
+            <a href="https://github.com/FutureHet/KafkaEngineSim" target="_blank" rel="noreferrer">KafkaEngineSim &mdash; Failover &amp; Offset Lag Simulator &#8599;</a>
+          </h3>
           <p class="prose-sm">
-            Click to produce events, kill the controller/leader broker, and watch partition leadership rebalance with live consumer-group lag.
+            Interactive distributed event-streaming simulator modeling brokers, partitions, controller failover election, partition leadership rebalancing, and live consumer-group offset lag.
           </p>
           <div class="lab-controls">
             <button class="lab-btn primary" id="lab-produce" type="button">+ Produce 5 Events</button>
@@ -240,18 +170,10 @@
           </div>
           <div class="lab-brokers" id="lab-brokers"></div>
           <div class="lab-status" id="lab-status"></div>
-        </article>
-
-        <article class="card">
-          <div class="card-meta">2026 &middot; Open Source</div>
-          <h3 class="card-title">
-            <a href="https://github.com/FutureHet" target="_blank" rel="noreferrer">KafkaEngineSim &mdash; Distributed Event-Streaming Simulator &#8599;</a>
-          </h3>
-          <p class="prose-sm">
-            Interactive Kafka cluster simulator modeling brokers, topics, partitions, automatic controller election on failover, partition leadership rebalancing, and real-time consumer-group offset lag.
-          </p>
-          <div class="tags">
-            <span>TypeScript</span><span>React</span><span>Vite</span><span>Distributed Systems</span>
+          <div class="card-footer" style="margin-top: 12px;">
+            <div class="tags">
+              <span>TypeScript</span><span>React</span><span>Vite</span><span>Distributed Systems</span>
+            </div>
           </div>
         </article>
 
@@ -267,6 +189,7 @@
         </article>
       </section>
 
+      <!-- 04 LIVE GITHUB REPOS (SINGLE INSTANCE) -->
       <section id="github-live" class="section">
         <h2 class="section-label">Live from GitHub (FutureHet)</h2>
         <div class="repo-grid" id="github-repos">
@@ -274,6 +197,7 @@
         </div>
       </section>
 
+      <!-- 05 WRITING (SINGLE INSTANCE) -->
       <section id="writing" class="section">
         <h2 class="section-label">Engineering Notes &amp; Writing</h2>
 
@@ -281,7 +205,7 @@
           <div class="card-meta">Architecture Note &middot; AI Systems</div>
           <h3 class="card-title">Why Deterministic XBRL Beats LLM Math</h3>
           <p class="prose-sm">
-            LLMs are great at explaining <em>why</em> revenue moved from 10-K/10-Q prose, but unreliable at computing margins or Q4 deltas. Separating deterministic XBRL math from LLM synthesis—and gating outputs with a numeric/citation validator—eliminates silent financial hallucinations.
+            LLMs are great at explaining <em>why</em> revenue moved from 10-K/10-Q prose, but unreliable at computing margins or Q4 deltas. Separating deterministic XBRL math from LLM synthesis&mdash;and gating outputs with a numeric/citation validator&mdash;eliminates silent financial hallucinations.
           </p>
         </article>
 
@@ -304,6 +228,7 @@
         </article>
       </section>
 
+      <!-- 06 STACK & CERTS -->
       <section id="skills" class="section">
         <h2 class="section-label">Technical Stack &amp; Certifications</h2>
         <div class="skill-grid">
@@ -330,43 +255,6 @@
           Claude Academy: <em>Claude on Google Cloud</em> (MCP, Claude Code) &middot;
           Claude Academy: <em>AI Fluency: Framework and Foundations</em>
         </div>
-      </section>
-
-      <section id="github-live" class="section">
-        <h2 class="section-label">Live from GitHub (FutureHet)</h2>
-        <div class="repo-grid" id="github-repos">
-          <div class="repo-card"><span class="card-meta">Loading repositories...</span></div>
-        </div>
-      </section>
-
-      <section id="writing" class="section">
-        <h2 class="section-label">Engineering Notes &amp; Writing</h2>
-
-        <article class="card">
-          <div class="card-meta">Architecture Note &middot; AI Systems</div>
-          <h3 class="card-title">Why Deterministic XBRL Beats LLM Math</h3>
-          <p class="prose-sm">
-            LLMs are great at explaining <em>why</em> revenue moved from 10-K/10-Q prose, but unreliable at computing margins or Q4 deltas. Separating deterministic XBRL math from LLM synthesis—and gating outputs with a numeric/citation validator—eliminates silent financial hallucinations.
-          </p>
-        </article>
-
-        <article class="card">
-          <div class="card-meta">Architecture Note &middot; Distributed Systems</div>
-          <h3 class="card-title">Zero-Disruption SOAP-to-REST Rollouts</h3>
-          <p class="prose-sm">
-            Migrating enterprise consumers off legacy SOAP services works best through versioned REST contracts, dual-running adapters, and incremental consumer cutovers rather than risky big-bang switches.
-          </p>
-        </article>
-
-        <article class="card">
-          <div class="card-meta">Published Article &middot; Algorithms</div>
-          <h3 class="card-title">
-            <a href="https://www.geeksforgeeks.org/" target="_blank" rel="noreferrer">Running Median &mdash; GeeksforGeeks &#8599;</a>
-          </h3>
-          <p class="prose-sm">
-            Algorithmic walkthrough and complexity analysis for maintaining a streaming median in O(log n) per insertion using balanced min/max heaps.
-          </p>
-        </article>
       </section>
     </main>
   </div>
