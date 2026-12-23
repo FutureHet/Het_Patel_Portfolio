@@ -233,22 +233,37 @@ async function loadGitHubRepos() {
   const grid = document.getElementById("github-repos");
   if (!grid) return;
   try {
-    const res = await fetch("https://api.github.com/users/FutureHet/repos?sort=updated&per_page=4");
+    const res = await fetch("https://api.github.com/users/FutureHet/repos?sort=updated&per_page=10");
     if (!res.ok) throw new Error("GitHub API unavailable");
-    const repos = await res.json();
-    if (!Array.isArray(repos) || !repos.length) throw new Error("No repos");
+    const raw = await res.json();
+    const repos = Array.isArray(raw)
+      ? raw.filter((r) => !r.fork && r.name !== "FutureHet").slice(0, 4)
+      : [];
+    if (!repos.length) throw new Error("No repos");
     grid.innerHTML = repos
-      .map(
-        (r) => `
-      <a class="repo-card" href="${r.html_url}" target="_blank" rel="noreferrer">
-        <h4>${r.name} &#8599;</h4>
+      .map((r) => {
+        const liveUrl = r.homepage
+          ? r.homepage
+          : r.has_pages
+            ? `https://futurehet.github.io/${r.name}/`
+            : "";
+        const liveLink = liveUrl
+          ? `<a href="${liveUrl}" target="_blank" rel="noreferrer">Live Dashboard &#8599;</a>`
+          : "";
+        return `
+      <div class="repo-card">
+        <h4>${r.name}</h4>
         <p>${r.description ? r.description.slice(0, 95) : "Engineering repository"}</p>
         <div class="repo-meta">${r.language || "Code"} &middot; &#9733; ${r.stargazers_count}</div>
-      </a>`
-      )
+        <div class="repo-links">
+          <a href="${r.html_url}" target="_blank" rel="noreferrer">Source Code &#8599;</a>
+          ${liveLink}
+        </div>
+      </div>`;
+      })
       .join("");
   } catch {
-    grid.innerHTML = `<a class="repo-card" href="https://github.com/FutureHet" target="_blank" rel="noreferrer"><h4>github.com/FutureHet &#8599;</h4><p>View repositories, commits, and open-source work on GitHub.</p></a>`;
+    grid.innerHTML = `<div class="repo-card"><h4>github.com/FutureHet</h4><p>View repositories, commits, and open-source work on GitHub.</p><div class="repo-links"><a href="https://github.com/FutureHet" target="_blank" rel="noreferrer">Source Code &#8599;</a></div></div>`;
   }
 }
 
@@ -273,22 +288,37 @@ async function loadGitHubRepos() {
   const grid = document.getElementById("github-repos");
   if (!grid) return;
   try {
-    const res = await fetch("https://api.github.com/users/FutureHet/repos?sort=updated&per_page=4");
+    const res = await fetch("https://api.github.com/users/FutureHet/repos?sort=updated&per_page=10");
     if (!res.ok) throw new Error("GitHub API unavailable");
-    const repos = await res.json();
-    if (!Array.isArray(repos) || !repos.length) throw new Error("No repos");
+    const raw = await res.json();
+    const repos = Array.isArray(raw)
+      ? raw.filter((r) => !r.fork && r.name !== "FutureHet").slice(0, 4)
+      : [];
+    if (!repos.length) throw new Error("No repos");
     grid.innerHTML = repos
-      .map(
-        (r) => `
-      <a class="repo-card" href="${r.html_url}" target="_blank" rel="noreferrer">
-        <h4>${r.name} &#8599;</h4>
+      .map((r) => {
+        const liveUrl = r.homepage
+          ? r.homepage
+          : r.has_pages
+            ? `https://futurehet.github.io/${r.name}/`
+            : "";
+        const liveLink = liveUrl
+          ? `<a href="${liveUrl}" target="_blank" rel="noreferrer">Live Dashboard &#8599;</a>`
+          : "";
+        return `
+      <div class="repo-card">
+        <h4>${r.name}</h4>
         <p>${r.description ? r.description.slice(0, 95) : "Engineering repository"}</p>
         <div class="repo-meta">${r.language || "Code"} &middot; &#9733; ${r.stargazers_count}</div>
-      </a>`
-      )
+        <div class="repo-links">
+          <a href="${r.html_url}" target="_blank" rel="noreferrer">Source Code &#8599;</a>
+          ${liveLink}
+        </div>
+      </div>`;
+      })
       .join("");
   } catch {
-    grid.innerHTML = `<a class="repo-card" href="https://github.com/FutureHet" target="_blank" rel="noreferrer"><h4>github.com/FutureHet &#8599;</h4><p>View repositories, commits, and open-source work on GitHub.</p></a>`;
+    grid.innerHTML = `<div class="repo-card"><h4>github.com/FutureHet</h4><p>View repositories, commits, and open-source work on GitHub.</p><div class="repo-links"><a href="https://github.com/FutureHet" target="_blank" rel="noreferrer">Source Code &#8599;</a></div></div>`;
   }
 }
 
@@ -312,22 +342,37 @@ async function loadGitHubRepos() {
   const grid = document.getElementById("github-repos");
   if (!grid) return;
   try {
-    const res = await fetch("https://api.github.com/users/FutureHet/repos?sort=updated&per_page=4");
+    const res = await fetch("https://api.github.com/users/FutureHet/repos?sort=updated&per_page=10");
     if (!res.ok) throw new Error("GitHub API unavailable");
-    const repos = await res.json();
-    if (!Array.isArray(repos) || !repos.length) throw new Error("No repos");
+    const raw = await res.json();
+    const repos = Array.isArray(raw)
+      ? raw.filter((r) => !r.fork && r.name !== "FutureHet").slice(0, 4)
+      : [];
+    if (!repos.length) throw new Error("No repos");
     grid.innerHTML = repos
-      .map(
-        (r) => `
-      <a class="repo-card" href="${r.html_url}" target="_blank" rel="noreferrer">
-        <h4>${r.name} &#8599;</h4>
+      .map((r) => {
+        const liveUrl = r.homepage
+          ? r.homepage
+          : r.has_pages
+            ? `https://futurehet.github.io/${r.name}/`
+            : "";
+        const liveLink = liveUrl
+          ? `<a href="${liveUrl}" target="_blank" rel="noreferrer">Live Dashboard &#8599;</a>`
+          : "";
+        return `
+      <div class="repo-card">
+        <h4>${r.name}</h4>
         <p>${r.description ? r.description.slice(0, 95) : "Engineering repository"}</p>
         <div class="repo-meta">${r.language || "Code"} &middot; &#9733; ${r.stargazers_count}</div>
-      </a>`
-      )
+        <div class="repo-links">
+          <a href="${r.html_url}" target="_blank" rel="noreferrer">Source Code &#8599;</a>
+          ${liveLink}
+        </div>
+      </div>`;
+      })
       .join("");
   } catch {
-    grid.innerHTML = `<a class="repo-card" href="https://github.com/FutureHet" target="_blank" rel="noreferrer"><h4>github.com/FutureHet &#8599;</h4><p>View repositories, commits, and open-source work on GitHub.</p></a>`;
+    grid.innerHTML = `<div class="repo-card"><h4>github.com/FutureHet</h4><p>View repositories, commits, and open-source work on GitHub.</p><div class="repo-links"><a href="https://github.com/FutureHet" target="_blank" rel="noreferrer">Source Code &#8599;</a></div></div>`;
   }
 }
 
@@ -344,22 +389,37 @@ async function loadGitHubRepos() {
   const grid = document.getElementById("github-repos");
   if (!grid) return;
   try {
-    const res = await fetch("https://api.github.com/users/FutureHet/repos?sort=updated&per_page=4");
+    const res = await fetch("https://api.github.com/users/FutureHet/repos?sort=updated&per_page=10");
     if (!res.ok) throw new Error("GitHub API unavailable");
-    const repos = await res.json();
-    if (!Array.isArray(repos) || !repos.length) throw new Error("No repos");
+    const raw = await res.json();
+    const repos = Array.isArray(raw)
+      ? raw.filter((r) => !r.fork && r.name !== "FutureHet").slice(0, 4)
+      : [];
+    if (!repos.length) throw new Error("No repos");
     grid.innerHTML = repos
-      .map(
-        (r) => `
-      <a class="repo-card" href="${r.html_url}" target="_blank" rel="noreferrer">
-        <h4>${r.name} &#8599;</h4>
+      .map((r) => {
+        const liveUrl = r.homepage
+          ? r.homepage
+          : r.has_pages
+            ? `https://futurehet.github.io/${r.name}/`
+            : "";
+        const liveLink = liveUrl
+          ? `<a href="${liveUrl}" target="_blank" rel="noreferrer">Live Dashboard &#8599;</a>`
+          : "";
+        return `
+      <div class="repo-card">
+        <h4>${r.name}</h4>
         <p>${r.description ? r.description.slice(0, 95) : "Engineering repository"}</p>
         <div class="repo-meta">${r.language || "Code"} &middot; &#9733; ${r.stargazers_count}</div>
-      </a>`
-      )
+        <div class="repo-links">
+          <a href="${r.html_url}" target="_blank" rel="noreferrer">Source Code &#8599;</a>
+          ${liveLink}
+        </div>
+      </div>`;
+      })
       .join("");
   } catch {
-    grid.innerHTML = `<a class="repo-card" href="https://github.com/FutureHet" target="_blank" rel="noreferrer"><h4>github.com/FutureHet &#8599;</h4><p>View repositories, commits, and open-source work on GitHub.</p></a>`;
+    grid.innerHTML = `<div class="repo-card"><h4>github.com/FutureHet</h4><p>View repositories, commits, and open-source work on GitHub.</p><div class="repo-links"><a href="https://github.com/FutureHet" target="_blank" rel="noreferrer">Source Code &#8599;</a></div></div>`;
   }
 }
 
@@ -374,22 +434,37 @@ async function loadGitHubRepos() {
   const grid = document.getElementById("github-repos");
   if (!grid) return;
   try {
-    const res = await fetch("https://api.github.com/users/FutureHet/repos?sort=updated&per_page=4");
+    const res = await fetch("https://api.github.com/users/FutureHet/repos?sort=updated&per_page=10");
     if (!res.ok) throw new Error("GitHub API unavailable");
-    const repos = await res.json();
-    if (!Array.isArray(repos) || !repos.length) throw new Error("No repos");
+    const raw = await res.json();
+    const repos = Array.isArray(raw)
+      ? raw.filter((r) => !r.fork && r.name !== "FutureHet").slice(0, 4)
+      : [];
+    if (!repos.length) throw new Error("No repos");
     grid.innerHTML = repos
-      .map(
-        (r) => `
-      <a class="repo-card" href="${r.html_url}" target="_blank" rel="noreferrer">
-        <h4>${r.name} &#8599;</h4>
+      .map((r) => {
+        const liveUrl = r.homepage
+          ? r.homepage
+          : r.has_pages
+            ? `https://futurehet.github.io/${r.name}/`
+            : "";
+        const liveLink = liveUrl
+          ? `<a href="${liveUrl}" target="_blank" rel="noreferrer">Live Dashboard &#8599;</a>`
+          : "";
+        return `
+      <div class="repo-card">
+        <h4>${r.name}</h4>
         <p>${r.description ? r.description.slice(0, 95) : "Engineering repository"}</p>
         <div class="repo-meta">${r.language || "Code"} &middot; &#9733; ${r.stargazers_count}</div>
-      </a>`
-      )
+        <div class="repo-links">
+          <a href="${r.html_url}" target="_blank" rel="noreferrer">Source Code &#8599;</a>
+          ${liveLink}
+        </div>
+      </div>`;
+      })
       .join("");
   } catch {
-    grid.innerHTML = `<a class="repo-card" href="https://github.com/FutureHet" target="_blank" rel="noreferrer"><h4>github.com/FutureHet &#8599;</h4><p>View repositories, commits, and open-source work on GitHub.</p></a>`;
+    grid.innerHTML = `<div class="repo-card"><h4>github.com/FutureHet</h4><p>View repositories, commits, and open-source work on GitHub.</p><div class="repo-links"><a href="https://github.com/FutureHet" target="_blank" rel="noreferrer">Source Code &#8599;</a></div></div>`;
   }
 }
 
