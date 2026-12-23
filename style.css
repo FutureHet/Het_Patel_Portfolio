@@ -192,6 +192,14 @@ code {
   background: var(--tag-bg);
 }
 
+.focus-status {
+  min-height: 16px;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--accent);
+  margin: -6px 0 12px;
+}
+
 .quick-actions {
   display: flex;
   flex-wrap: wrap;
@@ -342,20 +350,34 @@ code {
   color: var(--text);
 }
 
-/* Role Emphasis Filtering (soft highlight, never hides content) */
+/* Role Emphasis Filtering (unmistakable highlight + dim, never hides content) */
 body[data-focus="ai"] [data-track="systems"],
 body[data-focus="systems"] [data-track="ai"] {
-  opacity: 0.42;
+  opacity: 0.22;
+  filter: grayscale(0.45);
+}
+
+body[data-focus="ai"] [data-track="ai"],
+body[data-focus="systems"] [data-track="systems"] {
+  color: var(--text);
+  background: var(--tag-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  padding: 4px 8px;
+  margin-left: -11px;
+  list-style-position: inside;
 }
 
 body[data-focus="ai"] [data-track-card="systems"],
 body[data-focus="systems"] [data-track-card="ai"] {
-  opacity: 0.48;
+  opacity: 0.28;
+  filter: grayscale(0.45);
 }
 
 body[data-focus="ai"] [data-track-card="ai"],
 body[data-focus="systems"] [data-track-card="systems"] {
-  border-color: rgba(56, 189, 248, 0.45);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
 }
 
 .tags {

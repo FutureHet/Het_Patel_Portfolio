@@ -19,16 +19,32 @@ document.getElementById("theme-toggle")?.addEventListener("click", () => {
 });
 
 // Role emphasis switcher (All / AI Platform / Systems)
-const focusBtns = Array.from(document.querySelectorAll(".focus-btn"));
+const focusStatusEl = document.getElementById("focus-status");
 function setFocus(mode) {
-  document.body.setAttribute("data-focus", mode);
-  for (const btn of focusBtns) {
-    btn.classList.toggle("active", btn.getAttribute("data-focus") === mode);
+  const safeMode = mode === "ai" || mode === "systems" ? mode : "all";
+  document.body.setAttribute("data-focus", safeMode);
+  document.querySelectorAll(".focus-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.getAttribute("data-focus") === safeMode);
+  });
+  if (focusStatusEl) {
+    if (safeMode === "all") {
+      focusStatusEl.textContent = "";
+    } else {
+      const label = safeMode === "ai" ? "AI Platform" : "Systems";
+      const bulletCount = document.querySelectorAll(`[data-track="${safeMode}"]`).length;
+      const cardCount = document.querySelectorAll(`[data-track-card="${safeMode}"]`).length;
+      focusStatusEl.textContent = `Highlighting ${label}: ${bulletCount} bullets, ${cardCount} cards`;
+    }
   }
 }
-for (const btn of focusBtns) {
-  btn.addEventListener("click", () => setFocus(btn.getAttribute("data-focus") || "all"));
-}
+document.addEventListener("click", (e) => {
+  const target = e.target;
+  if (!(target instanceof Element)) return;
+  const focusBtn = target.closest(".focus-btn");
+  if (focusBtn) {
+    setFocus(focusBtn.getAttribute("data-focus") || "all");
+  }
+});
 setFocus("all");
 
 // Strictly sequential scrollspy highlighting (01 -> 02 -> 03 -> 04 -> 05 -> 06)

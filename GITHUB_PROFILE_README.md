@@ -22,7 +22,7 @@ M.S. Computer Science, SUNY Albany (3.97 GPA) · Ex-Samsung R&D · Albany, NY
 ### Certifications & Honors
 - **Anthropic (Dec 2026):** *Claude Academy: Claude on Google Cloud* (MCP, Claude Code) · *Claude Academy: AI Fluency: Framework and Foundations*
 - **Kaggle Plant Pathology 2021:** Ranked **#82 globally** out of 1,600+ teams (Top 5%)
-- **GeeksforGeeks Author:** [*Running Median*](https://www.geeksforgeeks.org/)
+- **GeeksforGeeks Author:** [*Count of Array Elements >= 2x Median of k Trailing Elements (Running Median)*](https://www.geeksforgeeks.org/dsa/count-of-array-elements-greater-than-or-equal-to-twice-the-median-of-k-trailing-array-elements/)
 
 ---
 
