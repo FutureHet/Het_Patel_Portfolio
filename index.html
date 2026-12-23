@@ -1,270 +1,213 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Het Patel | Software Engineer Portfolio</title>
-    <!-- Google Fonts: Inter & Outfit for Premium Typography -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@300;500;800&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="dynamic.css">
-    <link rel="stylesheet" href="engine.css">
-    <!-- Font Awesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Het Patel — Senior Software Engineer | AI Platforms &amp; Distributed Systems</title>
+  <meta name="description" content="Het Patel — Software Engineer at Goldman Sachs building production LLM/RAG platforms, OAuth 2.0/OIDC identity systems, and high-concurrency microservices." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
+  <div class="spotlight" id="spotlight" aria-hidden="true"></div>
 
-    <!-- Navigation -->
-    <nav class="glass">
-        <div class="nav-content">
-            <div class="logo">HET<span>PATEL</span></div>
-            <ul class="nav-links">
-                <li><a href="#hero">Intro</a></li>
-                <li><a href="#experience">Impact</a></li>
-                <li><a href="#skills">Stack</a></li>
-                <li><a href="#projects">Engineering</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <div class="contact-icons">
-                <a href="https://linkedin.com/in/het-patel-913877172" target="_blank" title="LinkedIn"><i
-                        class="fab fa-linkedin"></i></a>
-                <a href="https://github.com/FutureHet" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-                <a href="mailto:hetpatel30401@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
-                <a href="tel:+13153355753" title="Call Me"><i class="fas fa-phone"></i></a>
-                <a href="mailto:hetpatel30401@gmail.com" class="cta-pill">Hire Me</a>
-            </div>
+  <div class="layout">
+    <!-- LEFT STICKY COLUMN -->
+    <aside class="sidebar">
+      <div>
+        <div class="status-pill">
+          <span class="dot"></span>
+          Open to Senior SWE / AI Platform Roles
         </div>
-    </nav>
+        <h1 class="name">Het Patel</h1>
+        <p class="role">Software Engineer &mdash; Distributed Systems &amp; AI Platforms</p>
+        <p class="tagline">
+          Building production LLM/RAG systems, zero-trust OAuth 2.0/OIDC infrastructure, and high-concurrency microservices at Goldman Sachs.
+        </p>
 
-    <!-- Hero Section with Micro-Animations -->
-    <section id="hero" class="hero-container">
-        <div class="hero-content">
-            <h1 class="reveal-text">Architecting <span>High-Scale</span> Systems.</h1>
-            <p class="hero-subtitle">Software Engineer specializing in Distributed Systems & AI Infrastructure.
-                Currently optimizing at Goldman Sachs. 3.97 Graduate GPA. Kaggle Top 0.1%.</p>
-            <div class="hero-actions">
-                <a href="#experience" class="btn-primary">Explore My World <i class="fas fa-arrow-down"></i></a>
-                <div class="scroll-label">Interactive 3D Experience Below</div>
-            </div>
-        </div>
-        <div id="hero-bg-canvas"></div> <!-- Future particle effect or blurred glow -->
-    </section>
+        <nav class="nav" aria-label="Primary">
+          <a href="#about" class="nav-link active"><span>01</span> About</a>
+          <a href="#experience" class="nav-link"><span>02</span> Experience</a>
+          <a href="#projects" class="nav-link"><span>03</span> Projects</a>
+          <a href="#skills" class="nav-link"><span>04</span> Stack &amp; Certs</a>
+        </nav>
 
-    <!-- The 3D World Globe Section -->
-    <section id="experience" class="world-section">
-        <div class="section-header">
-            <h2 class="badge">Professional Footprint</h2>
-            <h3>Global Experience Hub</h3>
-            <p class="instruction">Rotate the globe and click on the <span>holographic pillars</span> to deep-dive into
-                each role.</p>
+        <div class="quick-actions">
+          <button class="cmd-trigger" id="open-cmd" type="button">
+            <span>&#8984;K</span> Command &amp; Ask AI
+          </button>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle theme">
+            Theme
+          </button>
+        </div>
+      </div>
+
+      <footer class="sidebar-footer">
+        <div class="socials">
+          <a href="https://github.com/FutureHet" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://linkedin.com/in/het-patel-913877172" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="mailto:hetpatel30401@gmail.com">Email</a>
+        </div>
+        <p class="location">Albany, NY &middot; Open to Relocation / Remote</p>
+      </footer>
+    </aside>
+
+    <!-- RIGHT SCROLLING COLUMN -->
+    <main class="content">
+      <section id="about" class="section">
+        <h2 class="section-label">About</h2>
+        <p class="prose">
+          I'm a Software Engineer with <strong>3+ years of experience</strong> working at the intersection of <strong>LLM applications, secure identity infrastructure, and distributed backend services</strong>. At Goldman Sachs, I've shipped AI document-intelligence pipelines across <strong>16,000+ documents and 1,100 client accounts</strong>, led a zero-disruption SOAP-to-REST microservices migration, and automated OAuth 2.0/OIDC access provisioning for <strong>1,000+ users</strong>.
+        </p>
+        <p class="prose">
+          Previously, I worked on speech &amp; signal processing ML at <strong>Samsung R&amp;D</strong> and real-time geospatial analytics at <strong>AVAIL</strong>, and earned my M.S. in Computer Science from <strong>SUNY Albany (3.97 GPA)</strong>.
+        </p>
+      </section>
+
+      <section id="experience" class="section">
+        <h2 class="section-label">Experience</h2>
+
+        <article class="card">
+          <div class="card-meta">Jan 2024 &mdash; Present &middot; Albany, NY</div>
+          <h3 class="card-title">Software Engineer, Distributed Systems &amp; Infrastructure &middot; Goldman Sachs</h3>
+          <ul class="bullets">
+            <li>Architected an AI document-intelligence platform (DocuSign APIs, AWS Textract OCR, LLM services) tuning vector-search retrieval and context packing across <strong>16,000+ documents</strong> and <strong>1,100 client accounts</strong>.</li>
+            <li>Built human-in-the-loop advisor review and annotation workflows with source-document citations, converting corrections into structured evaluation and fine-tuning datasets.</li>
+            <li>Led migration of legacy SOAP APIs to high-concurrency RESTful microservices (Java, Spring Boot) with versioned contracts and backward-compatible rollouts for zero service disruption.</li>
+            <li>Designed automated vendor access provisioning and delegate management (OAuth 2.0, OIDC), onboarding <strong>1,000+ business users</strong> and cutting unauthorized access attempts by <strong>17%</strong> and potential security incidents by <strong>25%</strong>.</li>
+            <li>Served as team AI lead: rolled out Devin agentic workflows, reusable skill templates, and a GitLab CI/CD LLM stage auto-publishing repo docs to GitLab Pages (MD-commended Prompt-A-Thon).</li>
+            <li>Cut CI/CD pipeline latency by <strong>20%</strong> via multi-threaded build parallelization; mentored junior engineers and interns.</li>
+          </ul>
+          <div class="tags">
+            <span>Java</span><span>Spring Boot</span><span>Python</span><span>AWS Textract</span><span>OAuth 2.0 / OIDC</span><span>RAG</span><span>GitLab CI/CD</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-meta">Jan&ndash;May &amp; Aug&ndash;Dec 2023 &middot; Albany, NY</div>
+          <h3 class="card-title">Software Developer, Geospatial Analytics &middot; AVAIL</h3>
+          <ul class="bullets">
+            <li>Built real-time geospatial dashboards (React, Nivo) rendering <strong>10,000+ data points</strong> at <strong>sub-50ms</strong> render latency.</li>
+            <li>Designed a congestion calculation and noise-reduction algorithm improving recurrent pattern recognition by <strong>29%</strong>.</li>
+            <li>Architected a recursive graph-traversal access-control model for nested geospatial hierarchies; migrated frontend builds to Vite (<strong>-10%</strong> bundle size).</li>
+          </ul>
+          <div class="tags">
+            <span>React</span><span>TypeScript</span><span>Nivo</span><span>Vite</span><span>RBAC</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-meta">Jun &mdash; Aug 2023 &middot; Albany, NY</div>
+          <h3 class="card-title">Software Engineer Intern &middot; Goldman Sachs (Ayco)</h3>
+          <ul class="bullets">
+            <li>Co-built an end-to-end sales-tracking app (React, Spring Boot, Netflix DGS GraphQL), replacing spreadsheets and shrinking API payloads by <strong>30%</strong>.</li>
+            <li>Automated Docker-based local environments and declarative build pipelines.</li>
+          </ul>
+          <div class="tags">
+            <span>GraphQL</span><span>Netflix DGS</span><span>Spring Boot</span><span>Docker</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-meta">Jan &mdash; Jul 2022 &middot; Bangalore, India</div>
+          <h3 class="card-title">R&amp;D Intern, AI / Speech Processing &middot; Samsung R&amp;D Institute</h3>
+          <ul class="bullets">
+            <li>Extracted 24 MFCC/spectral features (C++/Python) on Common Voice audio and trained CNN/TDNN speech models for Bixby, achieving <strong>82% accuracy</strong> on skewed audio data.</li>
+            <li>Built a vocal-signal health-marker prediction prototype feeding Bixby's personalized recommendation engine.</li>
+          </ul>
+          <div class="tags">
+            <span>C++</span><span>Python</span><span>PyTorch</span><span>CNN / TDNN</span><span>MFCC</span>
+          </div>
+        </article>
+      </section>
+
+      <section id="projects" class="section">
+        <h2 class="section-label">Selected Engineering Projects</h2>
+
+        <article class="card">
+          <div class="card-meta">2026 &middot; Open Source</div>
+          <h3 class="card-title">
+            <a href="https://github.com/FutureHet" target="_blank" rel="noreferrer">earnings-intel &mdash; Point-in-Time SEC Filing Intelligence &#8599;</a>
+          </h3>
+          <p class="prose-sm">
+            Deterministic XBRL financial metrics engine + hybrid RAG (`pgvector` + Postgres FTS + RRF + `bge-reranker-base`) with a strict numeric/citation validator and CI regression gate.
+          </p>
+          <div class="tags">
+            <span>Python</span><span>FastAPI</span><span>Postgres 16 / pgvector</span><span>XBRL</span><span>Hybrid RAG</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-meta">2026 &middot; Open Source</div>
+          <h3 class="card-title">
+            <a href="https://github.com/FutureHet" target="_blank" rel="noreferrer">KafkaEngineSim &mdash; Distributed Event-Streaming Simulator &#8599;</a>
+          </h3>
+          <p class="prose-sm">
+            Interactive Kafka cluster simulator modeling brokers, topics, partitions, automatic controller election on failover, partition leadership rebalancing, and real-time consumer-group offset lag.
+          </p>
+          <div class="tags">
+            <span>TypeScript</span><span>React</span><span>Vite</span><span>Distributed Systems</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-meta">2021 &middot; Kaggle Competition</div>
+          <h3 class="card-title">Plant Pathology 2021 &mdash; Rank #82 / 1,600+ Teams (Top 5%)</h3>
+          <p class="prose-sm">
+            Ensemble DenseNet-169 deep-learning vision pipeline for multi-label foliar disease classification.
+          </p>
+          <div class="tags">
+            <span>PyTorch</span><span>DenseNet-169</span><span>Computer Vision</span>
+          </div>
+        </article>
+      </section>
+
+      <section id="skills" class="section">
+        <h2 class="section-label">Technical Stack &amp; Certifications</h2>
+        <div class="skill-grid">
+          <div class="skill-box">
+            <h4>Languages</h4>
+            <p>Java, Python, C++, SQL (PostgreSQL, MySQL), TypeScript, JavaScript, Bash</p>
+          </div>
+          <div class="skill-box">
+            <h4>AI / LLM Engineering</h4>
+            <p>RAG, Vector Search, Embeddings, Prompt &amp; Context Engineering, Agentic Workflows, MCP, Claude Code, LLM Evaluation, PyTorch, TensorFlow</p>
+          </div>
+          <div class="skill-box">
+            <h4>Backend &amp; Security</h4>
+            <p>Spring Boot, Microservices, REST, GraphQL (Netflix DGS), Kafka, OAuth 2.0, OIDC, RBAC, API Versioning</p>
+          </div>
+          <div class="skill-box">
+            <h4>Cloud &amp; DevOps</h4>
+            <p>AWS (Textract, S3, Lambda), Docker, Kubernetes, GitLab CI/CD, GitHub Actions, Jenkins, Linux, Vite</p>
+          </div>
         </div>
 
-        <div id="globe-container">
-            <!-- Three.js Canvas will be injected here -->
-            <div id="hover-tag" class="hidden">Company Name</div>
+        <div class="certs">
+          <strong>Anthropic Certifications (Dec 2026):</strong>
+          Claude Academy: <em>Claude on Google Cloud</em> (MCP, Claude Code) &middot;
+          Claude Academy: <em>AI Fluency: Framework and Foundations</em>
         </div>
-    </section>
+      </section>
+    </main>
+  </div>
 
-    <!-- The Skills Engine: Force-Directed Stack Graph -->
-    <section id="skills" class="skills-section">
-        <div class="section-header">
-            <h2 class="badge">Stack Core</h2>
-            <h3>The Tech Stack Engine</h3>
-            <p class="instruction">Interactive Dependency Graph. <span>Drag & Hover</span> to analyze my architectural
-                depth.</p>
-        </div>
-        <div id="engine-container">
-            <div class="engine-overlay">
-                <div class="engine-status">
-                    <div class="status-dot"></div>
-                    System Online: Distributed Framework Active
-                </div>
-            </div>
-            <!-- Canvas Injected via JS -->
-        </div>
-    </section>
-
-    <!-- Engineering Projects: Horizontal Slider -->
-    <section id="projects" class="projects-section">
-        <div class="section-header">
-            <h2 class="badge">Architecture</h2>
-            <h3>Engineering Real-World Solutions</h3>
-        </div>
-        <div class="projects-container">
-            <div class="project-card glass">
-                <div class="modal-badge">Microservices</div>
-                <h4>Vaccinator Platform</h4>
-                <p>Engineered a high-concurrency 3-tier microservice architecture using Node.js, Express, and React.
-                    Implemented WebSocket-based real-time data feeds for scalable vaccination tracking.</p>
-                <div class="project-tech">
-                    <span class="tech-tag">Node.js</span>
-                    <span class="tech-tag">WebSockets</span>
-                    <span class="tech-tag">Express.js</span>
-                    <span class="tech-tag">MongoDB</span>
-                </div>
-            </div>
-            <div class="project-card glass">
-                <div class="modal-badge">Machine Learning</div>
-                <h4>Sentiment Transformer (Google BERT)</h4>
-                <p>Leveraged the Google BERT transformer architecture to process 1M+ Amazon product reviews, achieving a
-                    validated 86% accuracy in assigned ratings and sentiment mapping.</p>
-                <div class="project-tech">
-                    <span class="tech-tag">Python</span>
-                    <span class="tech-tag">PyTorch</span>
-                    <span class="tech-tag">Google BERT</span>
-                    <span class="tech-tag">NLP</span>
-                </div>
-            </div>
-            <div class="project-card glass">
-                <div class="modal-badge">Computer Vision</div>
-                <h4>COVID-19 X-Ray Classifier</h4>
-                <p>Designed a Deep Learning pipeline using the VGG-19 architecture to classify COVID-19 status from
-                    medical imagery, reaching a 91.5% accuracy rate for clinical decision support.</p>
-                <div class="project-tech">
-                    <span class="tech-tag">Python</span>
-                    <span class="tech-tag">Deep Learning</span>
-                    <span class="tech-tag">VGG-19</span>
-                    <span class="tech-tag">Keras</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Education Timeline -->
-    <section id="education" class="education-section">
-        <div class="section-header">
-            <h2 class="badge">Academic Journey</h2>
-            <h3>Foundation of Excellence</h3>
-        </div>
-        <div class="edu-timeline">
-            <div class="edu-item">
-                <div class="modal-badge">Master of Science</div>
-                <h4>University at Albany, SUNY</h4>
-                <div class="modal-meta">Dec 2023 | GPA: 3.97 / 4.0</div>
-                <p>Concentration in Distributed Systems and High-Performance ML. Awarded Dean's Merit Scholarship for
-                    exceptional academic standing.</p>
-            </div>
-            <div class="edu-item">
-                <div class="modal-badge">Bachelor of Technology</div>
-                <h4>Nirma University</h4>
-                <div class="modal-meta">Jun 2022 | Ahmedabad, India</div>
-                <p>Graduated with a Bachelor's in CS & Engineering (7.93/10.0 CGPA). Focused on Backend Systems and
-                    Competitive Algorithms.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Achievements & Certifications -->
-    <section class="achievements-section">
-        <div class="section-header">
-            <h2 class="badge">Accolades</h2>
-            <h3>The Signal for Impact</h3>
-        </div>
-        <div class="achievements-grid">
-            <div class="achievement-pill glass">
-                <i class="fas fa-trophy" style="color: gold;"></i>
-                <div>
-                    <strong>Kaggle Global Rank #82nd</strong>
-                    <p>Plant-Pathology-2021 World Competition</p>
-                </div>
-            </div>
-            <div class="achievement-pill glass">
-                <i class="fas fa-feather-pointed" style="color: var(--google-blue);"></i>
-                <div>
-                    <strong>Published Technical Author</strong>
-                    <p>"Running Median" on GeeksforGeeks</p>
-                </div>
-            </div>
-            <div class="achievement-pill glass">
-                <i class="fas fa-award" style="color: var(--google-blue);"></i>
-                <div>
-                    <strong>PRL State Rank #48th</strong>
-                    <p>Gujarat Physical Research Laboratory Exam</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="certifications-grid"
-            style="margin-top: 3rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;">
-            <span class="tech-tag">UC Santa Cruz: C++ Professional</span>
-            <span class="tech-tag">JPMorgan: Software Engineering Virtual Exp</span>
-            <span class="tech-tag">Hackerrank: Python Expert (Basic)</span>
-            <span class="tech-tag">Hackerrank: Problem Solving (Basic)</span>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact-section">
-        <div class="section-header">
-            <h2 class="badge">Engagement</h2>
-            <h3>Let's Build the Future</h3>
-        </div>
-        <div class="contact-card glass">
-            <div class="contact-info-grid">
-                <div class="info-item">
-                    <i class="fas fa-envelope"></i>
-                    <div class="info-text">
-                        <span>Email Dispatch</span>
-                        <strong>hetpatel30401@gmail.com</strong>
-                    </div>
-                </div>
-                <div class="info-item">
-                    <i class="fas fa-phone-alt"></i>
-                    <div class="info-text">
-                        <span>Voice / Signal</span>
-                        <strong>+1 (315) 335-5753</strong>
-                    </div>
-                </div>
-                <div class="info-item">
-                    <i class="fab fa-linkedin-in"></i>
-                    <div class="info-text">
-                        <span>Professional Link</span>
-                        <strong>linkedin.com/in/het-patel</strong>
-                    </div>
-                </div>
-            </div>
-            <p class="contact-footer">Based in New York // Available for Global Opportunities</p>
-        </div>
-    </section>
-
-    <!-- Full-Screen Experience Modal -->
-    <div id="experience-modal" class="modal-overlay hidden">
-        <div class="modal-content glass">
-            <button class="close-modal"><i class="fas fa-times"></i></button>
-            <div class="modal-header">
-                <div class="modal-badge" id="modal-company-badge">Goldman Sachs</div>
-                <h2 id="modal-title">Software Engineer</h2>
-                <div class="modal-meta" id="modal-date-location">Jan 2024 - Present | New York, NY</div>
-            </div>
-            <div class="modal-body" id="modal-description">
-                <!-- Content Injected via JS -->
-            </div>
-        </div>
+  <!-- COMMAND PALETTE & GROUNDED AI Q&A MODAL -->
+  <div class="cmd-backdrop" id="cmd-backdrop" hidden>
+    <div class="cmd-modal" role="dialog" aria-modal="true" aria-label="Command Palette and Ask AI">
+      <div class="cmd-header">
+        <input id="cmd-input" type="text" placeholder="Type a command or ask about Het's experience (e.g. 'RAG', 'OAuth', 'C++')..." autocomplete="off" />
+        <button id="close-cmd" type="button" aria-label="Close">ESC</button>
+      </div>
+      <div class="cmd-body" id="cmd-body"></div>
     </div>
+  </div>
 
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2026 Het Patel. Built for Performance & Impact. <a href="https://github.com/FutureHet"
-                target="_blank"><i class="fab fa-github"></i> GitHub</a></p>
-    </footer>
-
-    <!-- Three.js & TWEEN CDN -->
-    <script type="importmap">
-        {
-            "imports": {
-                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
-            }
-        }
-    </script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tween.js/20.0.0/tween.umd.js"></script>
-    <script src="engine.js"></script>
-    <script type="module" src="main.js"></script>
+  <script src="main.js"></script>
 </body>
 
 </html>
