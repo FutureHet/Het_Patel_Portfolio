@@ -6,6 +6,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Het Patel — Senior Software Engineer | AI Platforms &amp; Distributed Systems</title>
   <meta name="description" content="Het Patel — Software Engineer at Goldman Sachs building production LLM/RAG platforms, OAuth 2.0/OIDC identity systems, and high-concurrency microservices." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Het Patel — AI Platforms &amp; Distributed Systems" />
+  <meta property="og:description" content="Software Engineer at Goldman Sachs. Interactive architecture case studies, live Kafka failover lab, LLM numeric validator sandbox, and downloadable resume." />
+  <meta property="og:url" content="https://futurehet.github.io/Het_Patel_Portfolio/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Het Patel — AI Platforms &amp; Distributed Systems" />
+  <meta name="twitter:description" content="Production LLM/RAG, zero-trust OAuth 2.0/OIDC, and distributed systems engineering." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -38,12 +46,22 @@
           <a href="#skills" class="nav-link"><span>06</span> Stack &amp; Certs</a>
         </nav>
 
+        <div class="focus-bar" role="group" aria-label="Highlight focus area">
+          <span class="focus-label">View:</span>
+          <button class="focus-btn active" data-focus="all" type="button">All</button>
+          <button class="focus-btn" data-focus="ai" type="button">AI Platform</button>
+          <button class="focus-btn" data-focus="systems" type="button">Systems</button>
+        </div>
+
         <div class="quick-actions">
           <button class="cmd-trigger" id="open-cmd" type="button">
-            <span>&#8984;K</span> Command &amp; Ask AI
+            <span>&#8984;K</span> Ask AI
           </button>
-          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle theme">
-            Theme
+          <a class="resume-btn" href="Het_Patel_Resume.pdf" target="_blank" rel="noreferrer">
+            Resume PDF &#8595;
+          </a>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle light/dark theme">
+            &#9681;
           </button>
         </div>
       </div>
@@ -79,12 +97,12 @@
           <div class="card-meta">Jan 2024 &mdash; Present &middot; Albany, NY</div>
           <h3 class="card-title">Software Engineer, Distributed Systems &amp; Infrastructure &middot; Goldman Sachs</h3>
           <ul class="bullets">
-            <li>Architected an AI document-intelligence platform (DocuSign APIs, AWS Textract OCR, LLM services) tuning vector-search retrieval and context packing across <strong>16,000+ documents</strong> and <strong>1,100 client accounts</strong>.</li>
-            <li>Built human-in-the-loop advisor review and annotation workflows with source-document citations, converting corrections into structured evaluation and fine-tuning datasets.</li>
-            <li>Led migration of legacy SOAP APIs to high-concurrency RESTful microservices (Java, Spring Boot) with versioned contracts and backward-compatible rollouts for zero service disruption.</li>
-            <li>Designed automated vendor access provisioning and delegate management (OAuth 2.0, OIDC), onboarding <strong>1,000+ business users</strong> and cutting unauthorized access attempts by <strong>17%</strong> and potential security incidents by <strong>25%</strong>.</li>
-            <li>Served as team AI lead: rolled out Devin agentic workflows, reusable skill templates, and a GitLab CI/CD LLM stage auto-publishing repo docs to GitLab Pages (MD-commended Prompt-A-Thon).</li>
-            <li>Cut CI/CD pipeline latency by <strong>20%</strong> via multi-threaded build parallelization; mentored junior engineers and interns.</li>
+            <li data-track="ai">Architected an AI document-intelligence platform (DocuSign APIs, AWS Textract OCR, LLM services) tuning vector-search retrieval and context packing across <strong>16,000+ documents</strong> and <strong>1,100 client accounts</strong>.</li>
+            <li data-track="ai">Built human-in-the-loop advisor review and annotation workflows with source-document citations, converting corrections into structured evaluation and fine-tuning datasets.</li>
+            <li data-track="systems">Led migration of legacy SOAP APIs to high-concurrency RESTful microservices (Java, Spring Boot) with versioned contracts and backward-compatible rollouts for zero service disruption.</li>
+            <li data-track="systems">Designed automated vendor access provisioning and delegate management (OAuth 2.0, OIDC), onboarding <strong>1,000+ business users</strong> and cutting unauthorized access attempts by <strong>17%</strong> and potential security incidents by <strong>25%</strong>.</li>
+            <li data-track="ai">Served as team AI lead: rolled out Devin agentic workflows, reusable skill templates, and a GitLab CI/CD LLM stage auto-publishing repo docs to GitLab Pages (MD-commended Prompt-A-Thon).</li>
+            <li data-track="systems">Cut CI/CD pipeline latency by <strong>20%</strong> via multi-threaded build parallelization; mentored junior engineers and interns.</li>
           </ul>
           <div class="card-footer">
             <div class="tags">
@@ -101,9 +119,9 @@
           <div class="card-meta">Jan&ndash;May &amp; Aug&ndash;Dec 2023 &middot; Albany, NY</div>
           <h3 class="card-title">Software Developer, Geospatial Analytics &middot; AVAIL</h3>
           <ul class="bullets">
-            <li>Built real-time geospatial dashboards (React, Nivo) rendering <strong>10,000+ data points</strong> at <strong>sub-50ms</strong> render latency.</li>
-            <li>Designed a congestion calculation and noise-reduction algorithm improving recurrent pattern recognition by <strong>29%</strong>.</li>
-            <li>Architected a recursive graph-traversal access-control model for nested geospatial hierarchies; migrated frontend builds to Vite (<strong>-10%</strong> bundle size).</li>
+            <li data-track="systems">Built real-time geospatial dashboards (React, Nivo) rendering <strong>10,000+ data points</strong> at <strong>sub-50ms</strong> render latency.</li>
+            <li data-track="ai">Designed a congestion calculation and noise-reduction algorithm improving recurrent pattern recognition by <strong>29%</strong>.</li>
+            <li data-track="systems">Architected a recursive graph-traversal access-control model for nested geospatial hierarchies; migrated frontend builds to Vite (<strong>-10%</strong> bundle size).</li>
           </ul>
           <div class="tags">
             <span>React</span><span>TypeScript</span><span>Nivo</span><span>Vite</span><span>RBAC</span>
@@ -114,8 +132,8 @@
           <div class="card-meta">Jun &mdash; Aug 2023 &middot; Albany, NY</div>
           <h3 class="card-title">Software Engineer Intern &middot; Goldman Sachs (Ayco)</h3>
           <ul class="bullets">
-            <li>Co-built an end-to-end sales-tracking app (React, Spring Boot, Netflix DGS GraphQL), replacing spreadsheets and shrinking API payloads by <strong>30%</strong>.</li>
-            <li>Automated Docker-based local environments and declarative build pipelines.</li>
+            <li data-track="systems">Co-built an end-to-end sales-tracking app (React, Spring Boot, Netflix DGS GraphQL), replacing spreadsheets and shrinking API payloads by <strong>30%</strong>.</li>
+            <li data-track="systems">Automated Docker-based local environments and declarative build pipelines.</li>
           </ul>
           <div class="tags">
             <span>GraphQL</span><span>Netflix DGS</span><span>Spring Boot</span><span>Docker</span>
@@ -126,8 +144,8 @@
           <div class="card-meta">Jan &mdash; Jul 2022 &middot; Bangalore, India</div>
           <h3 class="card-title">R&amp;D Intern, AI / Speech Processing &middot; Samsung R&amp;D Institute</h3>
           <ul class="bullets">
-            <li>Extracted 24 MFCC/spectral features (C++/Python) on Common Voice audio and trained CNN/TDNN speech models for Bixby, achieving <strong>82% accuracy</strong> on skewed audio data.</li>
-            <li>Built a vocal-signal health-marker prediction prototype feeding Bixby's personalized recommendation engine.</li>
+            <li data-track="ai">Extracted 24 MFCC/spectral features (C++/Python) on Common Voice audio and trained CNN/TDNN speech models for Bixby, achieving <strong>82% accuracy</strong> on skewed audio data.</li>
+            <li data-track="ai">Built a vocal-signal health-marker prediction prototype feeding Bixby's personalized recommendation engine.</li>
           </ul>
           <div class="tags">
             <span>C++</span><span>Python</span><span>PyTorch</span><span>CNN / TDNN</span><span>MFCC</span>
@@ -135,14 +153,14 @@
         </article>
       </section>
 
-      <!-- 03 PROJECTS & INTERACTIVE LAB -->
+      <!-- 03 PROJECTS & INTERACTIVE LABS -->
       <section id="projects" class="section">
-        <h2 class="section-label">Projects &amp; Interactive Lab</h2>
+        <h2 class="section-label">Projects &amp; Interactive Labs</h2>
 
-        <article class="card">
-          <div class="card-meta">2026 &middot; Open Source</div>
+        <article class="card" data-track-card="ai">
+          <div class="card-meta">2026 &middot; Open Source &middot; AI Systems</div>
           <h3 class="card-title">
-            <a href="https://github.com/FutureHet" target="_blank" rel="noreferrer">earnings-intel &mdash; Point-in-Time SEC Filing Intelligence &#8599;</a>
+            <a href="https://github.com/FutureHet/earnings-intel" target="_blank" rel="noreferrer">earnings-intel &mdash; Point-in-Time SEC Filing Intelligence &#8599;</a>
           </h3>
           <p class="prose-sm">
             Deterministic XBRL financial metrics engine + hybrid RAG (<code>pgvector</code> + Postgres FTS + RRF + <code>bge-reranker-base</code>) with a strict numeric/citation validator and CI regression gate.
@@ -151,14 +169,39 @@
             <div class="tags">
               <span>Python</span><span>FastAPI</span><span>Postgres 16 / pgvector</span><span>XBRL</span><span>Hybrid RAG</span>
             </div>
-            <button class="case-btn" data-case="earnings-intel" type="button">View Architecture &rarr;</button>
+            <div class="case-actions">
+              <a class="case-link" href="https://github.com/FutureHet/earnings-intel" target="_blank" rel="noreferrer">Source Code &#8599;</a>
+              <button class="case-btn" data-case="earnings-intel" type="button">View Architecture &rarr;</button>
+            </div>
           </div>
         </article>
 
-        <article class="card lab-card">
-          <div class="card-meta">2026 &middot; Interactive Lab &middot; Based on KafkaEngineSim</div>
+        <!-- INTERACTIVE LAB 1: NUMERIC VALIDATOR SANDBOX -->
+        <article class="card lab-card" data-track-card="ai">
+          <div class="card-meta">Interactive Lab 1 &middot; Illustrative Sample Modeled on earnings-intel/validator.py</div>
+          <h3 class="card-title">Try the LLM Numeric &amp; Citation Validator</h3>
+          <p class="prose-sm">
+            Illustrative sandbox (synthetic XBRL fixture: <code>revenue = $120.0B</code>, <code>gross_margin = 45.0%</code>, <code>yoy_growth = 12.5%</code>). Pick a claim or type your own to test hallucination, citation, and advisory-language detection.
+          </p>
+          <div class="lab-controls">
+            <button class="lab-btn" data-preset="grounded" type="button">Grounded Claim</button>
+            <button class="lab-btn" data-preset="hallucinated" type="button">Hallucinated Number</button>
+            <button class="lab-btn" data-preset="advisory" type="button">Uncited + Advice</button>
+          </div>
+          <textarea id="val-input" class="val-textarea" rows="2" aria-label="LLM claim text">Quarterly revenue reached $120.0B with 45.0% gross margin, growing 12.5% YoY.</textarea>
+          <div class="val-controls">
+            <label class="val-check"><input type="checkbox" id="cite-mda" checked /> <code>chunk-mda-01</code> (valid)</label>
+            <label class="val-check"><input type="checkbox" id="cite-fake" /> <code>chunk-fake-99</code> (invalid)</label>
+            <button class="lab-btn primary" id="val-run" type="button">Run Validator</button>
+          </div>
+          <div id="val-output" class="val-output"></div>
+        </article>
+
+        <!-- INTERACTIVE LAB 2: KAFKA FAILOVER SIMULATOR -->
+        <article class="card lab-card" data-track-card="systems">
+          <div class="card-meta">Interactive Lab 2 &middot; Distributed Systems Demo</div>
           <h3 class="card-title">
-            <a href="https://github.com/FutureHet/KafkaEngineSim" target="_blank" rel="noreferrer">KafkaEngineSim &mdash; Failover &amp; Offset Lag Simulator &#8599;</a>
+            <a href="https://futurehet.github.io/KafkaEngineSim/" target="_blank" rel="noreferrer">KafkaEngineSim &mdash; Failover &amp; Offset Lag Simulator &#8599;</a>
           </h3>
           <p class="prose-sm">
             Interactive distributed event-streaming simulator modeling brokers, partitions, controller failover election, partition leadership rebalancing, and live consumer-group offset lag.
@@ -174,10 +217,14 @@
             <div class="tags">
               <span>TypeScript</span><span>React</span><span>Vite</span><span>Distributed Systems</span>
             </div>
+            <div class="case-actions">
+              <a class="case-link" href="https://github.com/FutureHet/KafkaEngineSim" target="_blank" rel="noreferrer">Source Code &#8599;</a>
+              <a class="case-link" href="https://futurehet.github.io/KafkaEngineSim/" target="_blank" rel="noreferrer">Live Dashboard &#8599;</a>
+            </div>
           </div>
         </article>
 
-        <article class="card">
+        <article class="card" data-track-card="ai">
           <div class="card-meta">2021 &middot; Kaggle Competition</div>
           <h3 class="card-title">Plant Pathology 2021 &mdash; Rank #82 / 1,600+ Teams (Top 5%)</h3>
           <p class="prose-sm">
@@ -219,6 +266,7 @@
 
         <article class="card">
           <div class="card-meta">Published Article &middot; Algorithms</div>
+          <!-- Replace with your exact GeeksforGeeks article permalink when ready -->
           <h3 class="card-title">
             <a href="https://www.geeksforgeeks.org/" target="_blank" rel="noreferrer">Running Median &mdash; GeeksforGeeks &#8599;</a>
           </h3>
@@ -232,19 +280,19 @@
       <section id="skills" class="section">
         <h2 class="section-label">Technical Stack &amp; Certifications</h2>
         <div class="skill-grid">
-          <div class="skill-box">
+          <div class="skill-box" data-track-card="systems">
             <h4>Languages</h4>
             <p>Java, Python, C++, SQL (PostgreSQL, MySQL), TypeScript, JavaScript, Bash</p>
           </div>
-          <div class="skill-box">
+          <div class="skill-box" data-track-card="ai">
             <h4>AI / LLM Engineering</h4>
             <p>RAG, Vector Search, Embeddings, Prompt &amp; Context Engineering, Agentic Workflows, MCP, Claude Code, LLM Evaluation, PyTorch, TensorFlow</p>
           </div>
-          <div class="skill-box">
+          <div class="skill-box" data-track-card="systems">
             <h4>Backend &amp; Security</h4>
             <p>Spring Boot, Microservices, REST, GraphQL (Netflix DGS), Kafka, OAuth 2.0, OIDC, RBAC, API Versioning</p>
           </div>
-          <div class="skill-box">
+          <div class="skill-box" data-track-card="systems">
             <h4>Cloud &amp; DevOps</h4>
             <p>AWS (Textract, S3, Lambda), Docker, Kubernetes, GitLab CI/CD, GitHub Actions, Jenkins, Linux, Vite</p>
           </div>
@@ -263,8 +311,14 @@
   <div class="cmd-backdrop" id="cmd-backdrop" hidden>
     <div class="cmd-modal" role="dialog" aria-modal="true" aria-label="Command Palette and Ask AI">
       <div class="cmd-header">
-        <input id="cmd-input" type="text" placeholder="Type a command or ask about Het's experience (e.g. 'RAG', 'OAuth', 'C++')..." autocomplete="off" />
+        <input id="cmd-input" type="text" placeholder="Ask about Het's experience or jump to a section..." autocomplete="off" />
         <button id="close-cmd" type="button" aria-label="Close">ESC</button>
+      </div>
+      <div class="prompt-chips" id="prompt-chips">
+        <button class="chip" data-prompt="Why hire Het for Senior AI?" type="button">Why hire for AI?</button>
+        <button class="chip" data-prompt="Show security impact" type="button">Security impact</button>
+        <button class="chip" data-prompt="Show Anthropic certs" type="button">Anthropic certs</button>
+        <button class="chip" data-prompt="Show distributed systems" type="button">Distributed systems</button>
       </div>
       <div class="cmd-body" id="cmd-body"></div>
     </div>

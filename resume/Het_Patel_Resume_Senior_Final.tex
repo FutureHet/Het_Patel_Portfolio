@@ -1,0 +1,131 @@
+%-------------------------
+% Resume: Het Patel — Authentic Senior SWE / AI Platforms Resume
+% Modeled on: Het_Patel_Resume.pdf (clean navy modern sans-serif, ATS-safe, zero tables)
+% Zero placeholders. Zero unverified numbers. Strictly 1 page.
+% Compiler: pdfLaTeX / XeLaTeX / Overleaf
+%-------------------------
+
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[margin=0.45in]{geometry}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+% Refined dark navy accent matching Het_Patel_Resume.pdf
+\definecolor{navy}{HTML}{163A5F}
+
+\pagestyle{empty}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\parindent}{0pt}
+
+% Clean uppercase section headers with crisp navy rule
+\titleformat{\section}{
+  \vspace{-7pt}\raggedright\small\bfseries\color{navy}
+}{}{0em}{\MakeUppercase}[\vspace{-3pt}\color{navy}\titlerule \vspace{-4pt}]
+
+% Zero-table layout macros (100% linear ATS parsing, zero date-wrap bugs)
+\newcommand{\expHeader}[4]{
+  \vspace{4pt}
+  {\small\textbf{#1} $|$ \textit{#2}} \hfill {\small #3 $|$ #4}\vspace{1.5pt}
+}
+
+\newcommand{\resumeItemListStart}{
+  \begin{itemize}[leftmargin=0.15in, topsep=1.5pt, itemsep=1.6pt, parsep=0pt]
+}
+\newcommand{\resumeItemListEnd}{
+  \end{itemize}\vspace{2pt}
+}
+\newcommand{\resumeItem}[1]{\item\footnotesize{#1}}
+
+\begin{document}
+
+%----------HEADER----------
+\begin{center}
+  {\LARGE\bfseries\color{navy} Het Patel}\\[2pt]
+  {\small\textit{Senior Software Engineer $|$ AI Platforms \& Distributed Systems}}\\[1.5pt]
+  {\footnotesize
+    +1 (315) 335-5753 $|$
+    \href{mailto:hetpatel30401@gmail.com}{hetpatel30401@gmail.com} $|$
+    \href{https://linkedin.com/in/het-patel-913877172}{\underline{LinkedIn}} $|$
+    \href{https://github.com/FutureHet}{\underline{GitHub}} $|$
+    Albany, NY (Open to Relocation / Remote)
+  }
+\end{center}
+\vspace{-6pt}
+
+%-----------SUMMARY-----------
+\section{Summary}
+{\footnotesize
+Software Engineer with 3+ years of experience (2023--2026) building production AI platforms, identity infrastructure, and high-concurrency backend services at Goldman Sachs. Shipped LLM/RAG document intelligence across \textbf{16,000+ documents} and \textbf{1,100 client accounts}, led a SOAP-to-REST microservices migration with zero disruption, and automated OAuth 2.0/OIDC provisioning for \textbf{1,000+ users}. Experienced taking ambiguous enterprise problems from architecture through reliable, observable production delivery.
+}
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+
+\expHeader{Goldman Sachs}{Software Engineer, Distributed Systems \& Infrastructure}{Albany, NY}{Jan 2024 -- Present}
+\resumeItemListStart
+  \resumeItem{Architected an AI document-intelligence platform (DocuSign APIs, AWS Textract OCR, LLM services) with tuned vector-search queries and context-window packing to extract and validate patterns across \textbf{16,000+ documents} and \textbf{1,100 client accounts}.}
+  \resumeItem{Built human-in-the-loop advisor review and annotation workflows with source-document citations, converting corrections into structured evaluation and fine-tuning datasets to make model-quality improvements measurable over time.}
+  \resumeItem{Led migration of legacy SOAP APIs to high-concurrency RESTful microservices (Java, Spring Boot); defined API contracts, versioning, and backward-compatible rollout plans so downstream consumers adopted incrementally with zero service disruption.}
+  \resumeItem{Designed automated vendor access provisioning and delegate-management workflows (OAuth 2.0, OIDC), onboarding \textbf{1,000+ business users} and eliminating manual access-validation bottlenecks across internal gateways.}
+  \resumeItem{Served as team AI lead: rolled out agentic engineering workflows (Devin), authored reusable skill templates, and built a GitLab CI/CD stage using an internal LLM agent to auto-publish repo documentation to GitLab Pages (MD-commended Prompt-A-Thon).}
+  \resumeItem{Cut CI/CD pipeline latency by \textbf{20\%} by parallelizing multi-threaded builds and pruning dependency graphs across core services.}
+  \resumeItem{Partner with advisors, security, and platform teams to translate ambiguous requirements into system designs; mentor junior engineers and interns through design reviews, code reviews, and onboarding.}
+\resumeItemListEnd
+
+\expHeader{AVAIL -- Albany Visualization \& Informatics Lab}{Software Developer}{Albany, NY}{Jan--May, Aug--Dec 2023}
+\resumeItemListStart
+  \resumeItem{Built real-time geospatial dashboards (React, Nivo) rendering \textbf{10,000+ data points} with \textbf{sub-50\,ms} render latency for NY traffic analytics.}
+  \resumeItem{Designed a congestion calculation and noise-reduction algorithm over multi-year roadway streams, improving recurrent pattern recognition by \textbf{29\%}.}
+  \resumeItem{Architected a recursive graph-traversal access-control model for data isolation across nested geospatial hierarchies; migrated frontend builds to Vite, cutting production bundle size by \textbf{10\%}.}
+\resumeItemListEnd
+
+\expHeader{Goldman Sachs}{Software Engineer Intern, Ayco Wealth Management}{Albany, NY}{Jun -- Aug 2023}
+\resumeItemListStart
+  \resumeItem{Co-built an end-to-end sales-tracking application (React, Spring Boot, Netflix DGS GraphQL), replacing spreadsheet workflows and reducing API payload sizes by \textbf{30\%}.}
+  \resumeItem{Automated Docker-based local environments and declarative build pipelines, streamlining cross-functional development and service releases.}
+\resumeItemListEnd
+
+\expHeader{Samsung R\&D Institute}{R\&D Intern, AI / Speech Processing}{Bangalore, India}{Jan -- Jul 2022}
+\resumeItemListStart
+  \resumeItem{Extracted 24 MFCC and spectral features (C++/Python) from the Common Voice dataset and trained CNN/TDNN speech models for Bixby, achieving \textbf{82\% accuracy} on skewed audio data.}
+  \resumeItem{Built a vocal-signal health-marker prediction prototype whose inferences feed into Bixby's personalized recommendation engine.}
+\resumeItemListEnd
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+{\footnotesize
+\textbf{Languages:} Java, Python, C++, SQL (PostgreSQL, MySQL), TypeScript, JavaScript, Bash\\[1.5pt]
+\textbf{AI / LLM Engineering:} RAG, Vector Search, Embeddings, Prompt \& Context Engineering, Agentic Workflows, Model Context Protocol (MCP), Claude Code, LLM Evaluation, Human-in-the-Loop, Fine-Tuning Data Pipelines, LangChain, PyTorch, TensorFlow, Scikit-learn, Transformers, CNNs\\[1.5pt]
+\textbf{Backend, Distributed Systems \& Security:} Spring Boot, Microservices, REST APIs, GraphQL (Netflix DGS), Kafka, SOAP Migration, API Versioning, OAuth 2.0, OIDC, RBAC, Node.js, Express.js\\[1.5pt]
+\textbf{Cloud, DevOps \& Frontend:} AWS (Textract, S3, Lambda), Docker, Kubernetes, GitLab CI/CD, GitHub Actions, Jenkins, Linux, React, Vite, Nivo, JUnit, Git
+}
+\vspace{2pt}
+
+%-----------PROJECTS-----------
+\section{Selected Projects \& Publications}
+\resumeItemListStart
+  \resumeItem{\textbf{KafkaEngineSim} $|$ \textit{TypeScript, React, Vite} --- Interactive distributed Kafka cluster simulator modeling brokers, topics, partitions, controller election on broker failover, leadership rebalancing, and real-time consumer-group offset lag.}
+  \resumeItem{\textbf{Plant Pathology 2021 (Kaggle)} $|$ \textit{Python, PyTorch, DenseNet-169} --- Ensemble deep-learning image classification pipeline for foliar disease detection; ranked \textbf{\#82 globally out of 1,600+ teams (Top 5\%)}.}
+  \resumeItem{\textbf{Technical Publication} --- Author of \textit{``Running Median''} on GeeksforGeeks covering heap-based streaming median algorithms and complexity analysis.}
+\resumeItemListEnd
+
+%-----------EDUCATION-----------
+\section{Education \& Certifications}
+{\footnotesize
+\textbf{M.S. Computer Science}, University at Albany, SUNY $|$ GPA: \textbf{3.97/4.0} (Dean's Merit Scholarship) \hfill \textbf{Dec 2023}\\[1.5pt]
+\textbf{B.Tech. Computer Science \& Engineering}, Nirma University, India $|$ GPA: \textbf{7.93/10.0} \hfill \textbf{Jun 2022}\\[1.5pt]
+\textbf{Certifications (Anthropic, Dec 2026):} \textit{Claude Academy: Claude on Google Cloud} (MCP, Claude Code); \textit{Claude Academy: AI Fluency: Framework and Foundations}
+}
+
+\end{document}

@@ -25,12 +25,28 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Compile Resume LaTeX to PDF
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: Het_Patel_Resume_Senior_Final.tex
+          working_directory: resume
+          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode
+
+      - name: Prepare static site artifact
+        run: |
+          mkdir -p _site
+          cp index.html style.css main.js favicon.svg _site/
+          cp resume/Het_Patel_Resume_Senior_Final.pdf _site/Het_Patel_Resume.pdf
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "."
+          path: _site
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

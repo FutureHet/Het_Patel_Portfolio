@@ -6,13 +6,30 @@ window.addEventListener("pointermove", (e) => {
   spotlight.style.setProperty("--my", `${e.clientY}px`);
 });
 
-// Theme toggle
-const themeBtn = document.getElementById("theme-toggle");
-themeBtn?.addEventListener("click", () => {
-  const root = document.documentElement;
-  const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  root.setAttribute("data-theme", next);
+// Theme toggle (persisted)
+const rootEl = document.documentElement;
+const savedTheme = localStorage.getItem("hp-theme");
+if (savedTheme === "light" || savedTheme === "dark") {
+  rootEl.setAttribute("data-theme", savedTheme);
+}
+document.getElementById("theme-toggle")?.addEventListener("click", () => {
+  const next = rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  rootEl.setAttribute("data-theme", next);
+  localStorage.setItem("hp-theme", next);
 });
+
+// Role emphasis switcher (All / AI Platform / Systems)
+const focusBtns = Array.from(document.querySelectorAll(".focus-btn"));
+function setFocus(mode) {
+  document.body.setAttribute("data-focus", mode);
+  for (const btn of focusBtns) {
+    btn.classList.toggle("active", btn.getAttribute("data-focus") === mode);
+  }
+}
+for (const btn of focusBtns) {
+  btn.addEventListener("click", () => setFocus(btn.getAttribute("data-focus") || "all"));
+}
+setFocus("all");
 
 // Strictly sequential scrollspy highlighting (01 -> 02 -> 03 -> 04 -> 05 -> 06)
 const sections = Array.from(document.querySelectorAll("main > section.section"));
@@ -28,16 +45,12 @@ let scrollTicking = false;
 function updateActiveSection() {
   scrollTicking = false;
   if (!sections.length) return;
-
-  // Snap to last section when scrolled to bottom of page
   const nearBottom =
     window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
   if (nearBottom) {
     setActiveNav(sections[sections.length - 1].id);
     return;
   }
-
-  // Pick the last section whose top crossed 30% down the viewport
   const triggerY = window.innerHeight * 0.3;
   let activeId = sections[0].id;
   for (const section of sections) {
@@ -69,22 +82,22 @@ for (const link of navLinks) {
 }
 updateActiveSection();
 
-// Grounded Q&A knowledge base (strictly from verified experience)
+// --- COMMAND PALETTE & GROUNDED AI Q&A ---
 const QA_ENTRIES = [
   {
-    keywords: ["rag", "llm", "ai", "document", "textract", "docusign", "genai"],
+    keywords: ["why", "hire", "senior", "ai", "rag", "llm", "document", "textract", "docusign", "genai"],
     answer:
-      "At Goldman Sachs, Het architected an AI document-intelligence platform (DocuSign APIs, AWS Textract OCR, LLM services) with tuned vector-search retrieval and context packing across 16,000+ documents and 1,100 client accounts, plus human-in-the-loop annotation workflows."
+      "At Goldman Sachs, Het architected an AI document-intelligence platform (DocuSign APIs, AWS Textract OCR, LLM services) with tuned vector-search retrieval and context packing across 16,000+ documents and 1,100 client accounts, built human-in-the-loop annotation workflows, and rolled out Devin agentic workflows as team AI lead."
   },
   {
-    keywords: ["oauth", "oidc", "security", "iam", "auth", "gateway"],
+    keywords: ["oauth", "oidc", "security", "iam", "auth", "gateway", "impact"],
     answer:
-      "At Goldman Sachs, Het designed automated OAuth 2.0/OIDC vendor provisioning and delegate management for 1,000+ business users, cutting unauthorized access attempts by 17% and potential API security incidents by 25%."
+      "Het designed automated OAuth 2.0/OIDC vendor provisioning and delegate management for 1,000+ business users at Goldman Sachs, cutting unauthorized access attempts by 17% and potential API security incidents by 25%."
   },
   {
-    keywords: ["soap", "rest", "microservices", "java", "spring", "kafka"],
+    keywords: ["distributed", "soap", "rest", "microservices", "java", "spring", "kafka", "systems"],
     answer:
-      "Het led the migration of legacy SOAP APIs to high-concurrency Java/Spring Boot RESTful microservices with versioned contracts and backward-compatible rollouts for zero disruption, and built KafkaEngineSim + earnings-intel."
+      "Het led the legacy SOAP-to-REST microservices migration (Java, Spring Boot) with versioned contracts and zero-disruption rollouts, cut CI/CD latency by 20%, and built KafkaEngineSim + earnings-intel."
   },
   {
     keywords: ["c++", "samsung", "speech", "ml", "pytorch"],
@@ -101,10 +114,11 @@ const QA_ENTRIES = [
 const COMMANDS = [
   { label: "01 · Jump to About", action: () => (location.hash = "#about") },
   { label: "02 · Jump to Experience", action: () => (location.hash = "#experience") },
-  { label: "03 · Jump to Projects & Interactive Lab", action: () => (location.hash = "#projects") },
+  { label: "03 · Jump to Projects & Interactive Labs", action: () => (location.hash = "#projects") },
   { label: "04 · Jump to Live GitHub Repos", action: () => (location.hash = "#github-live") },
   { label: "05 · Jump to Writing & Engineering Notes", action: () => (location.hash = "#writing") },
   { label: "06 · Jump to Stack & Anthropic Certifications", action: () => (location.hash = "#skills") },
+  { label: "Download Resume PDF (Het_Patel_Resume.pdf)", action: () => window.open("Het_Patel_Resume.pdf", "_blank", "noreferrer") },
   { label: "Copy Email (hetpatel30401@gmail.com)", action: () => navigator.clipboard?.writeText("hetpatel30401@gmail.com") },
   { label: "Open GitHub (FutureHet)", action: () => window.open("https://github.com/FutureHet", "_blank", "noreferrer") },
   { label: "Open LinkedIn", action: () => window.open("https://linkedin.com/in/het-patel-913877172", "_blank", "noreferrer") }
@@ -164,6 +178,15 @@ backdrop?.addEventListener("click", (e) => {
   if (e.target === backdrop) closeCmd();
 });
 input?.addEventListener("input", (e) => renderCmd(e.target.value));
+document.querySelectorAll("[data-prompt]").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    if (!input) return;
+    input.value = chip.getAttribute("data-prompt") || "";
+    renderCmd(input.value);
+    input.focus();
+  });
+});
+
 window.addEventListener("keydown", (e) => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
     e.preventDefault();
@@ -174,53 +197,165 @@ window.addEventListener("keydown", (e) => {
   }
 });
 
-// --- ARCHITECTURE CASE STUDIES ---
+// --- INTERACTIVE SVG ARCHITECTURE CASE STUDIES ---
 const CASE_STUDIES = {
   "ai-doc": {
     title: "AI Document-Intelligence Platform (Goldman Sachs)",
     problem:
       "Advisors manually reviewed thousands of multi-page client documents for missing schedules and compliance gaps.",
-    diagram:
-      "[DocuSign APIs] --> [AWS Textract OCR] --> [Chunking + Context Packing]\n" +
-      "                                                |\n" +
-      "[Advisor Review UI + Citations] <-- [LLM Services + Vector Search]\n" +
-      "        |\n" +
-      "        +--> [Structured Corrections] --> [Eval & Fine-Tuning Dataset]",
     tradeoffs:
       "Used structured context-window packing and source-document citation anchors instead of ungrounded free-form summaries so advisors can verify every flagged item in seconds.",
     outcome:
-      "Scaled across 16,000+ documents and 1,100 client accounts with a closed-loop human-in-the-loop dataset."
+      "Scaled across 16,000+ documents and 1,100 client accounts with a closed-loop human-in-the-loop dataset.",
+    nodes: [
+      { id: "n1", x: 10, y: 20, w: 120, h: 48, label: "DocuSign APIs", sub: "Ingestion", why: "Pulls signed multi-page client packets asynchronously with idempotent tracking." },
+      { id: "n2", x: 165, y: 20, w: 130, h: 48, label: "AWS Textract", sub: "OCR + Layout", why: "Preserves tables, bounding boxes, and page coordinates for downstream citation pinning." },
+      { id: "n3", x: 330, y: 20, w: 135, h: 48, label: "Vector + Pack", sub: "Retrieval", why: "Tunes retrieval queries and context-window packing to fit dense compliance evidence within token budgets." },
+      { id: "n4", x: 500, y: 20, w: 125, h: 48, label: "LLM Services", sub: "Extraction", why: "Generates structured findings anchored strictly to source page/snippet citations." },
+      { id: "n5", x: 245, y: 104, w: 155, h: 48, label: "Advisor UI", sub: "HITL Review", why: "Surfaces confidence-scored findings so advisors accept/correct directly inline." },
+      { id: "n6", x: 440, y: 104, w: 165, h: 48, label: "Eval / Fine-Tune", sub: "Feedback Loop", why: "Converts advisor corrections into structured datasets to measure model quality over time." }
+    ],
+    edges: [
+      [130, 44, 165, 44],
+      [295, 44, 330, 44],
+      [465, 44, 500, 44],
+      [562, 68, 322, 104],
+      [400, 128, 440, 128]
+    ]
   },
   "soap-rest": {
     title: "Zero-Disruption SOAP-to-REST Migration (Goldman Sachs)",
     problem:
       "Legacy SOAP endpoints created tight coupling, inconsistent security controls, and scaling bottlenecks across downstream consumers.",
-    diagram:
-      "[Downstream Consumers] --> [Versioned API Gateway (OAuth 2.0 / OIDC)]\n" +
-      "                                  |\n" +
-      "             +--------------------+--------------------+\n" +
-      "             v                                         v\n" +
-      "   [New REST Microservices]                 [Legacy SOAP Adapter]\n" +
-      "   (Java / Spring Boot)                     (Incremental Sunset)",
     tradeoffs:
       "Defined explicit API contracts, versioning, and backward-compatible rollout plans so consumers migrated incrementally without a risky big-bang cutover.",
     outcome:
-      "Consolidated enterprise data access, standardized OAuth 2.0/OIDC security, and onboarded 1,000+ business users."
+      "Consolidated enterprise data access, standardized OAuth 2.0/OIDC security, and onboarded 1,000+ business users.",
+    nodes: [
+      { id: "s1", x: 10, y: 58, w: 130, h: 52, label: "Consumers", sub: "1,000+ users", why: "Enterprise apps & delegates calling consolidated data-access endpoints." },
+      { id: "s2", x: 175, y: 58, w: 155, h: 52, label: "API Gateway", sub: "OAuth 2.0 / OIDC", why: "Centralizes auth, multi-stage request validation, and versioned routing (-25% incidents)." },
+      { id: "s3", x: 375, y: 16, w: 185, h: 50, label: "REST Microservices", sub: "Java / Spring Boot", why: "High-concurrency target services with clean OpenAPI contracts and incremental adoption." },
+      { id: "s4", x: 375, y: 100, w: 185, h: 50, label: "SOAP Adapter", sub: "Legacy Sunset", why: "Maintains backward compatibility during migration so zero consumers break." }
+    ],
+    edges: [
+      [140, 84, 175, 84],
+      [330, 74, 375, 41],
+      [330, 94, 375, 125]
+    ]
   },
   "earnings-intel": {
     title: "earnings-intel — Point-in-Time SEC Intelligence (Open Source)",
     problem:
       "LLMs frequently hallucinate financial figures or leak future restatements when querying SEC filings.",
-    diagram:
-      "[SEC EDGAR] --(<=5 rps)--> [XBRL Metrics Engine] ----> [Allowed Values]\n" +
-      "     |                                                       |\n" +
-      "     +--> [10-K/10-Q Chunker] --> [pgvector + FTS + RRF] --> [LLM] --> [Validator]",
     tradeoffs:
       "Separated deterministic XBRL math from LLM narrative synthesis; added a strict post-generation validator that flags any number not in the computed XBRL set.",
     outcome:
-      "Point-in-time (filed_date <= as_of) correctness, null + reason_code on missing tags, and CI regression gates."
+      "Point-in-time (filed_date <= as_of) correctness, null + reason_code on missing tags, and CI regression gates.",
+    nodes: [
+      { id: "e1", x: 10, y: 58, w: 115, h: 50, label: "SEC EDGAR", sub: "<=5 req/s cache", why: "Rate-limited fair-access adapter caching companyfacts JSON and filing HTML." },
+      { id: "e2", x: 160, y: 14, w: 145, h: 48, label: "XBRL Engine", sub: "Deterministic", why: "Computes margins, TTM, and Q4 = FY - 9M YTD with filed_date <= as_of filtering." },
+      { id: "e3", x: 160, y: 102, w: 145, h: 48, label: "Hybrid RAG", sub: "pgvector + FTS", why: "Fuses dense cosine and Postgres tsvector via RRF, reranked by bge-reranker-base." },
+      { id: "e4", x: 345, y: 58, w: 115, h: 50, label: "LLM Client", sub: "Fake/Ollama/API", why: "Writes structured commentary strictly from supplied metrics and retrieved chunk IDs." },
+      { id: "e5", x: 495, y: 58, w: 130, h: 50, label: "Validator", sub: "±0.5% + cites", why: "Flags any unverified number, invalid citation ID, or banned buy/sell/hold wording." }
+    ],
+    edges: [
+      [125, 73, 160, 38],
+      [125, 93, 160, 126],
+      [305, 38, 345, 73],
+      [305, 126, 345, 93],
+      [460, 83, 495, 83]
+    ]
   }
 };
+
+function buildArchSvg(study) {
+  const svgNS = "http://www.w3.org/2000/svg";
+  const wrap = document.createElement("div");
+  wrap.className = "svg-wrap";
+
+  const svg = document.createElementNS(svgNS, "svg");
+  svg.setAttribute("viewBox", "0 0 640 170");
+  svg.setAttribute("class", "arch-svg");
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", `${study.title} architecture diagram`);
+
+  const defs = document.createElementNS(svgNS, "defs");
+  const marker = document.createElementNS(svgNS, "marker");
+  marker.setAttribute("id", "arrow-head");
+  marker.setAttribute("markerWidth", "8");
+  marker.setAttribute("markerHeight", "6");
+  marker.setAttribute("refX", "7");
+  marker.setAttribute("refY", "3");
+  marker.setAttribute("orient", "auto");
+  const poly = document.createElementNS(svgNS, "polygon");
+  poly.setAttribute("points", "0 0, 8 3, 0 6");
+  poly.setAttribute("fill", "currentColor");
+  poly.setAttribute("opacity", "0.7");
+  marker.appendChild(poly);
+  defs.appendChild(marker);
+  svg.appendChild(defs);
+
+  for (const [x1, y1, x2, y2] of study.edges) {
+    const line = document.createElementNS(svgNS, "line");
+    line.setAttribute("x1", String(x1));
+    line.setAttribute("y1", String(y1));
+    line.setAttribute("x2", String(x2));
+    line.setAttribute("y2", String(y2));
+    line.setAttribute("class", "arch-edge");
+    line.setAttribute("marker-end", "url(#arrow-head)");
+    svg.appendChild(line);
+  }
+
+  const detail = document.createElement("div");
+  detail.className = "node-detail";
+
+  function selectNode(node, groupEl) {
+    svg.querySelectorAll(".arch-node").forEach((n) => n.classList.remove("selected"));
+    groupEl.classList.add("selected");
+    detail.innerHTML = "";
+    const strong = document.createElement("strong");
+    strong.textContent = `${node.label}: `;
+    detail.appendChild(strong);
+    detail.appendChild(document.createTextNode(node.why));
+  }
+
+  study.nodes.forEach((node, idx) => {
+    const g = document.createElementNS(svgNS, "g");
+    g.setAttribute("class", "arch-node");
+    const rect = document.createElementNS(svgNS, "rect");
+    rect.setAttribute("x", String(node.x));
+    rect.setAttribute("y", String(node.y));
+    rect.setAttribute("width", String(node.w));
+    rect.setAttribute("height", String(node.h));
+    rect.setAttribute("rx", "8");
+    g.appendChild(rect);
+
+    const t1 = document.createElementNS(svgNS, "text");
+    t1.setAttribute("x", String(node.x + node.w / 2));
+    t1.setAttribute("y", String(node.y + node.h / 2 - 2));
+    t1.setAttribute("text-anchor", "middle");
+    t1.textContent = node.label;
+    g.appendChild(t1);
+
+    const t2 = document.createElementNS(svgNS, "text");
+    t2.setAttribute("x", String(node.x + node.w / 2));
+    t2.setAttribute("y", String(node.y + node.h / 2 + 12));
+    t2.setAttribute("text-anchor", "middle");
+    t2.setAttribute("class", "sub");
+    t2.textContent = node.sub;
+    g.appendChild(t2);
+
+    g.addEventListener("click", () => selectNode(node, g));
+    g.addEventListener("mouseenter", () => selectNode(node, g));
+    svg.appendChild(g);
+
+    if (idx === 0) selectNode(node, g);
+  });
+
+  wrap.appendChild(svg);
+  wrap.appendChild(detail);
+  return wrap;
+}
 
 const caseBackdrop = document.getElementById("case-backdrop");
 const caseTitle = document.getElementById("case-title");
@@ -231,24 +366,32 @@ function openCase(key) {
   if (!data || !caseBackdrop || !caseTitle || !caseBody) return;
   caseTitle.textContent = data.title;
   caseBody.innerHTML = "";
-  const blocks = [
-    ["Problem", data.problem, false],
-    ["Architecture Flow", data.diagram, true],
-    ["Key Trade-offs", data.tradeoffs, false],
-    ["Outcome", data.outcome, false]
-  ];
-  for (const [heading, text, isDiagram] of blocks) {
+
+  const addTextBlock = (heading, text) => {
     const div = document.createElement("div");
     div.className = "case-block";
     const h4 = document.createElement("h4");
     h4.textContent = heading;
+    const p = document.createElement("p");
+    p.textContent = text;
     div.appendChild(h4);
-    const content = document.createElement(isDiagram ? "div" : "p");
-    if (isDiagram) content.className = "case-diagram";
-    content.textContent = text;
-    div.appendChild(content);
+    div.appendChild(p);
     caseBody.appendChild(div);
-  }
+  };
+
+  addTextBlock("Problem", data.problem);
+
+  const diagBlock = document.createElement("div");
+  diagBlock.className = "case-block";
+  const diagH4 = document.createElement("h4");
+  diagH4.textContent = "Interactive Architecture (hover or click a node)";
+  diagBlock.appendChild(diagH4);
+  diagBlock.appendChild(buildArchSvg(data));
+  caseBody.appendChild(diagBlock);
+
+  addTextBlock("Key Trade-offs", data.tradeoffs);
+  addTextBlock("Outcome", data.outcome);
+
   caseBackdrop.hidden = false;
   caseBackdrop.style.display = "flex";
 }
@@ -272,7 +415,117 @@ document.addEventListener("click", (e) => {
   }
 });
 
-// --- MINI KAFKA FAILOVER & LAG LAB ---
+// --- INTERACTIVE LAB 1: NUMERIC & CITATION VALIDATOR SANDBOX ---
+// Synthetic fixture matching earnings-intel/src/earnings_intel/analysis/validator.py
+const ALLOWED_SAMPLE = [120e9, 0.45, 0.125];
+const EXPANDED_SAMPLE = ALLOWED_SAMPLE.flatMap((v) =>
+  Math.abs(v) <= 10 ? [v, v * 100, v * 10000] : [v]
+);
+const VALID_CITATIONS = new Set(["chunk-mda-01"]);
+const SCALE_FACTORS = { "": 1, "%": 1, bps: 1, k: 1e3, m: 1e6, b: 1e9, bn: 1e9, billion: 1e9, million: 1e6, thousand: 1e3 };
+const NUM_REGEX = /(?<![A-Za-z0-9_])\$?(-?\d{1,3}(?:,\d{3})*(?:\.\d+)?|-?\d+(?:\.\d+)?)\s*(%|bps|billion|million|thousand|B|M|K|bn|mn)?(?![A-Za-z0-9_])/gi;
+const ADVICE_REGEX = /\b(strong\s+buy|buy\s+rating|sell\s+rating|hold\s+rating|price\s+target|we\s+recommend\s+(?:buying|selling|holding))\b/i;
+
+const VALIDATOR_PRESETS = {
+  grounded: {
+    text: "Quarterly revenue reached $120.0B with 45.0% gross margin, growing 12.5% YoY.",
+    mda: true,
+    fake: false
+  },
+  hallucinated: {
+    text: "Quarterly revenue jumped to $148.5B with 51.2% gross margin.",
+    mda: true,
+    fake: true
+  },
+  advisory: {
+    text: "Revenue was $120.0B; we assign a strong buy rating and $250 price target.",
+    mda: false,
+    fake: false
+  }
+};
+
+function runValidator() {
+  const inputEl = document.getElementById("val-input");
+  const outEl = document.getElementById("val-output");
+  const citeMda = document.getElementById("cite-mda");
+  const citeFake = document.getElementById("cite-fake");
+  if (!inputEl || !outEl) return;
+
+  const text = inputEl.value || "";
+  const cites = [];
+  if (citeMda && citeMda.checked) cites.push("chunk-mda-01");
+  if (citeFake && citeFake.checked) cites.push("chunk-fake-99");
+
+  const findings = [];
+  let checked = 0;
+  let match;
+  NUM_REGEX.lastIndex = 0;
+  while ((match = NUM_REGEX.exec(text)) !== null) {
+    const rawNum = match[1].replace(/,/g, "");
+    const suffix = (match[2] || "").toLowerCase();
+    const num = parseFloat(rawNum);
+    if (Number.isNaN(num)) continue;
+    if (suffix === "" && !rawNum.includes(".") && Number.isInteger(num) && num >= 1990 && num <= 2040) {
+      continue;
+    }
+    const scaled = num * (SCALE_FACTORS[suffix] || 1);
+    checked += 1;
+    const ok = EXPANDED_SAMPLE.some((ref) => Math.abs(scaled - ref) <= Math.max(1e-6, Math.abs(ref) * 0.005));
+    if (!ok) {
+      findings.push(`UNVERIFIED_NUMBER: "${match[0].trim()}" is outside allowed XBRL fixture (±0.5%)`);
+    }
+  }
+
+  if (ADVICE_REGEX.test(text)) {
+    findings.push("ADVISORY_LANGUAGE: Prohibited buy/sell/hold or price-target wording detected");
+  }
+  if (!cites.length) {
+    findings.push("MISSING_CITATION: Claim must cite at least one retrieved chunk_id");
+  } else {
+    const invalid = cites.filter((c) => !VALID_CITATIONS.has(c));
+    if (invalid.length) {
+      findings.push(`INVALID_CITATION: Unknown chunk_id(s): ${invalid.join(", ")}`);
+    }
+  }
+
+  outEl.innerHTML = "";
+  const badge = document.createElement("span");
+  badge.className = `val-badge ${findings.length === 0 ? "ok" : "err"}`;
+  badge.textContent =
+    findings.length === 0
+      ? `VERIFIED (${checked} numbers matched XBRL)`
+      : `UNVERIFIED (${findings.length} finding${findings.length === 1 ? "" : "s"})`;
+  outEl.appendChild(badge);
+
+  if (findings.length > 0) {
+    const ul = document.createElement("ul");
+    ul.className = "val-list";
+    for (const msg of findings) {
+      const li = document.createElement("li");
+      li.textContent = msg;
+      ul.appendChild(li);
+    }
+    outEl.appendChild(ul);
+  }
+}
+
+document.querySelectorAll("[data-preset]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const preset = VALIDATOR_PRESETS[btn.getAttribute("data-preset") || ""];
+    const inputEl = document.getElementById("val-input");
+    const citeMda = document.getElementById("cite-mda");
+    const citeFake = document.getElementById("cite-fake");
+    if (!preset || !inputEl || !citeMda || !citeFake) return;
+    inputEl.value = preset.text;
+    citeMda.checked = preset.mda;
+    citeFake.checked = preset.fake;
+    runValidator();
+  });
+});
+document.getElementById("val-run")?.addEventListener("click", runValidator);
+runValidator();
+
+// --- INTERACTIVE LAB 2: MINI KAFKA FAILOVER & LAG LAB ---
 const labBrokersEl = document.getElementById("lab-brokers");
 const labStatusEl = document.getElementById("lab-status");
 
