@@ -32,7 +32,7 @@
         <nav class="nav" aria-label="Primary">
           <a href="#about" class="nav-link active"><span>01</span> About</a>
           <a href="#experience" class="nav-link"><span>02</span> Experience</a>
-          <a href="#projects" class="nav-link"><span>03</span> Projects</a>
+          <a href="#projects" class="nav-link"><span>03</span> Projects &amp; Lab</a>
           <a href="#skills" class="nav-link"><span>04</span> Stack &amp; Certs</a>
         </nav>
 
@@ -82,8 +82,14 @@
             <li>Served as team AI lead: rolled out Devin agentic workflows, reusable skill templates, and a GitLab CI/CD LLM stage auto-publishing repo docs to GitLab Pages (MD-commended Prompt-A-Thon).</li>
             <li>Cut CI/CD pipeline latency by <strong>20%</strong> via multi-threaded build parallelization; mentored junior engineers and interns.</li>
           </ul>
-          <div class="tags">
-            <span>Java</span><span>Spring Boot</span><span>Python</span><span>AWS Textract</span><span>OAuth 2.0 / OIDC</span><span>RAG</span><span>GitLab CI/CD</span>
+          <div class="card-footer">
+            <div class="tags">
+              <span>Java</span><span>Spring Boot</span><span>Python</span><span>AWS Textract</span><span>OAuth 2.0 / OIDC</span><span>RAG</span>
+            </div>
+            <div class="case-actions">
+              <button class="case-btn" data-case="ai-doc" type="button">AI Doc Architecture &rarr;</button>
+              <button class="case-btn" data-case="soap-rest" type="button">SOAP&rarr;REST Design &rarr;</button>
+            </div>
           </div>
         </article>
 
@@ -136,9 +142,28 @@
           <p class="prose-sm">
             Deterministic XBRL financial metrics engine + hybrid RAG (`pgvector` + Postgres FTS + RRF + `bge-reranker-base`) with a strict numeric/citation validator and CI regression gate.
           </p>
-          <div class="tags">
-            <span>Python</span><span>FastAPI</span><span>Postgres 16 / pgvector</span><span>XBRL</span><span>Hybrid RAG</span>
+          <div class="card-footer">
+            <div class="tags">
+              <span>Python</span><span>FastAPI</span><span>Postgres 16 / pgvector</span><span>XBRL</span><span>Hybrid RAG</span>
+            </div>
+            <button class="case-btn" data-case="earnings-intel" type="button">View Architecture &rarr;</button>
           </div>
+        </article>
+
+        <!-- LIVE INTERACTIVE WIDGET -->
+        <article class="card lab-card">
+          <div class="card-meta">Interactive Lab &middot; Live Distributed Systems Demo</div>
+          <h3 class="card-title">Mini Kafka Failover &amp; Offset Lag Simulator</h3>
+          <p class="prose-sm">
+            Click to produce events, kill the controller/leader broker, and watch partition leadership rebalance with live consumer-group lag.
+          </p>
+          <div class="lab-controls">
+            <button class="lab-btn primary" id="lab-produce" type="button">+ Produce 5 Events</button>
+            <button class="lab-btn danger" id="lab-failover" type="button">Simulate Broker Failover</button>
+            <button class="lab-btn" id="lab-reset" type="button">Reset Cluster</button>
+          </div>
+          <div class="lab-brokers" id="lab-brokers"></div>
+          <div class="lab-status" id="lab-status"></div>
         </article>
 
         <article class="card">
@@ -204,6 +229,17 @@
         <button id="close-cmd" type="button" aria-label="Close">ESC</button>
       </div>
       <div class="cmd-body" id="cmd-body"></div>
+    </div>
+  </div>
+
+  <!-- ARCHITECTURE CASE STUDY MODAL -->
+  <div class="cmd-backdrop" id="case-backdrop" hidden>
+    <div class="cmd-modal case-modal" role="dialog" aria-modal="true" aria-label="Architecture Case Study">
+      <div class="cmd-header">
+        <strong id="case-title">Architecture Case Study</strong>
+        <button id="close-case" type="button" aria-label="Close">ESC</button>
+      </div>
+      <div class="cmd-body case-body" id="case-body"></div>
     </div>
   </div>
 
