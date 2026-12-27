@@ -1,55 +1,41 @@
-<div align="left">
-
 # Het Patel
 
-**Software Engineer — Distributed Systems, Security & AI Platforms @ Goldman Sachs**  
-M.S. Computer Science, SUNY Albany (3.97 GPA) · Ex-Samsung R&D · Albany, NY (Open to Relocation / Remote)
+**Software Engineer @ Goldman Sachs** — Backend Systems, Identity Infrastructure & Applied AI  
+Albany, NY (Open to Relocation) · M.S. Computer Science, SUNY Albany (3.97 GPA) · Ex-Samsung R&D
 
-[Portfolio](https://futurehet.github.io/Het_Patel_Portfolio/) ·
-[CS-Drive (Live)](https://futurehet.github.io/cs-drive/) ·
-[Resume PDF](https://futurehet.github.io/Het_Patel_Portfolio/Het_Patel_Resume.pdf) ·
-[LinkedIn](https://linkedin.com/in/het-patel-913877172) ·
-[Email](mailto:hetpatel30401@gmail.com)
-
-</div>
+[![Portfolio](https://img.shields.io/badge/Portfolio-futurehet.github.io-0f172a?style=flat-square)](https://futurehet.github.io/Het_Patel_Portfolio/)
+[![Resume PDF](https://img.shields.io/badge/Resume-PDF-163A5F?style=flat-square)](https://futurehet.github.io/Het_Patel_Portfolio/Het_Patel_Resume.pdf)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Het%20Patel-0A66C2?style=flat-square)](https://linkedin.com/in/het-patel-913877172)
+[![Email](https://img.shields.io/badge/Email-hetpatel30401%40gmail.com-334155?style=flat-square)](mailto:hetpatel30401@gmail.com)
 
 ---
 
 ### What I Build
-- **AI Platforms & RAG:** Architected an AI document-intelligence platform (DocuSign APIs, AWS Textract OCR, LLM services) across **16,000+ documents** and **1,100 client accounts**, with human-in-the-loop annotation workflows that turn advisor corrections into measurable evaluation and fine-tuning datasets.
-- **Distributed Systems & Identity:** Led migration of legacy SOAP APIs to high-concurrency RESTful microservices (Java, Spring Boot) with versioned contracts and zero disruption; built OAuth 2.0/OIDC provisioning for **1,000+ business users** (`-17%` unauthorized attempts, `-25%` potential security incidents).
-- **AI Engineering Enablement:** Team AI lead rolling out agentic workflows (Devin), reusable skills, and a GitLab CI/CD stage using an internal LLM agent to auto-publish repository docs to GitLab Pages (MD-commended Prompt-A-Thon).
+- **Applied AI & Document Pipelines:** Built a Python extraction pipeline (`DocuSign APIs`, `AWS Textract`, vector search, LLM APIs) automating field verification across 16,000+ client documents for 1,100 accounts — estimated to save **16,500+ advisor hours annually** — paired with a React review workflow that captures corrections as structured evaluation datasets.
+- **Backend Services & Identity:** Migrated legacy SOAP services to versioned **Java / Spring Boot** REST microservices with zero unplanned downtime; automated **OAuth 2.0 / OIDC** provisioning for **1,000+ internal users** (`-17%` gateway authorization failures) and added multi-stage request validation and E2E API tests.
+- **Developer Tooling & CI/CD:** Parallelized multi-threaded Linux builds in GitLab CI/CD (`-20%` average job duration), adopted agentic coding workflows (`Devin`), and built a Python CI stage that summarizes repo changes via an internal LLM API and publishes updated docs to GitLab Pages on merge to `main`.
 
 ---
 
-### Featured Projects
+### Featured Open-Source Projects
 
-| Project | What It Does | Links |
-| :--- | :--- | :--- |
-| **CS-Drive** | Interactive 2D drivable campus with **6 live CS tracks & 17 simulators + engineering guides** (AI/ML, DSA, Data-Intensive Systems, Databases, Networking, Caching). Mobile touch D-pad & autopilot included. | [Live](https://futurehet.github.io/cs-drive/) · [Source](https://github.com/FutureHet/cs-drive) |
-| **earnings-intel** | Point-in-time SEC filing intelligence combining deterministic XBRL metrics, hybrid RAG (`pgvector` + Postgres FTS + RRF + `bge-reranker-base`), numeric/citation validator, and CI eval gates. | [Source](https://github.com/FutureHet/earnings-intel) |
-| **KafkaEngineSim** | Interactive distributed Kafka cluster simulator modeling brokers, partitions, automatic controller election on failover, partition leadership rebalancing, and live consumer-group offset lag. | [Live](https://futurehet.github.io/KafkaEngineSim/) · [Source](https://github.com/FutureHet/KafkaEngineSim) |
-| **Portfolio** | Split-screen portfolio with `⌘K` grounded Q&A, AI/Systems role focus filter, interactive SVG architecture diagrams, a live numeric-validator sandbox, and CI-compiled LaTeX resume PDF. | [Live](https://futurehet.github.io/Het_Patel_Portfolio/) · [Source](https://github.com/FutureHet/Het_Patel_Portfolio) |
+| Project | Stack | What It Demonstrates | Links |
+| :--- | :--- | :--- | :--- |
+| **[earnings-intel](https://github.com/FutureHet/earnings-intel)** | Python, FastAPI, PostgreSQL / `pgvector`, XBRL | Point-in-time SEC filing intelligence separating deterministic XBRL math from hybrid RAG (`pgvector` + Postgres FTS + RRF + `bge-reranker-base`), with a strict numeric/citation validator and CI gates (`ruff`, `mypy --strict`, `pytest`). | [Source](https://github.com/FutureHet/earnings-intel) |
+| **[CS-Drive](https://futurehet.github.io/cs-drive/)** | JS ES Modules, Canvas 2D, SVG | Interactive 6-track CS & AI learning campus with **17 live simulators** (Transformer attention, CNN, RAG, Dijkstra/A*, Kafka log, consistent hashing, LSM vs. B+Tree, MVCC, TLS 1.3/QUIC, LRU/Bloom filter). | [Live](https://futurehet.github.io/cs-drive/) · [Source](https://github.com/FutureHet/cs-drive) |
+| **[KafkaEngineSim](https://futurehet.github.io/KafkaEngineSim/)** | TypeScript, React, Vite | Browser-based distributed Kafka simulator modeling brokers, partitions, controller failover election, leader rebalancing, and live consumer-group offset lag. | [Live](https://futurehet.github.io/KafkaEngineSim/) · [Source](https://github.com/FutureHet/KafkaEngineSim) |
+| **[Het_Patel_Portfolio](https://futurehet.github.io/Het_Patel_Portfolio/)** | HTML, CSS, Vanilla JS, GitHub Actions | Split-screen portfolio with `⌘K` grounded Q&A, interactive SVG architecture diagrams, a live LLM numeric-validator sandbox, and CI-compiled LaTeX resume PDF. | [Live](https://futurehet.github.io/Het_Patel_Portfolio/) · [Source](https://github.com/FutureHet/Het_Patel_Portfolio) |
 
 ---
 
 ### Core Stack
-- **Languages:** Java, Python, C++, SQL (PostgreSQL, MySQL), TypeScript / JavaScript, Bash
-- **AI / LLM Engineering:** RAG, Vector Search, Embeddings, Prompt & Context Engineering, Agentic Workflows, MCP, Claude Code, LLM Evaluation, PyTorch, TensorFlow, Transformers
-- **Backend & Security:** Spring Boot, FastAPI, Microservices, REST, GraphQL (Netflix DGS), Kafka, OAuth 2.0, OIDC, RBAC, API Versioning
-- **Cloud & Infra:** AWS (Textract, S3, Lambda), Docker, Kubernetes, GitLab CI/CD, GitHub Actions, Jenkins, Linux, React, Vite
+- **Languages:** `Java` · `Python` · `SQL (PostgreSQL, MySQL)` · `TypeScript` · `JavaScript` · `C++` · `Bash`
+- **Backend & Security:** `Spring Boot` · `FastAPI` · `REST` · `GraphQL (Netflix DGS)` · `OAuth 2.0 / OIDC` · `RBAC` · `JUnit`
+- **AI / ML & Retrieval:** `LLM APIs` · `RAG` · `Hybrid Search (BM25, pgvector, RRF, Reranking)` · `Eval Pipelines` · `MCP` · `PyTorch` · `TensorFlow`
+- **Cloud & Frontend:** `AWS (Textract, S3, Lambda)` · `Docker` · `Kubernetes` · `GitLab CI/CD` · `GitHub Actions` · `Linux` · `React` · `Vite`
 
 ---
 
-### Certifications, Honors & Writing
-- **Certifications (Dec 2026):** Anthropic *Claude Academy: Claude on Google Cloud* (MCP, Claude Code) · *AI Fluency: Framework and Foundations* · Oracle *Oracle Agentic AI Foundations Associate*
-- **Kaggle Plant Pathology 2021:** Ranked **#82 globally** out of 1,600+ teams (Top 5%)
-- **GeeksforGeeks Author:** [*Count of Array Elements ≥ 2× Median of k Trailing Elements (Running Median)*](https://www.geeksforgeeks.org/dsa/count-of-array-elements-greater-than-or-equal-to-twice-the-median-of-k-trailing-array-elements/)
-
----
-
-<div align="center">
-  <img height="150" src="https://github-readme-stats.vercel.app/api?username=FutureHet&show_icons=true&hide_border=true&theme=transparent&title_color=38bdf8&icon_color=38bdf8&text_color=94a3b8" alt="GitHub Stats" />
-  <img height="150" src="https://github-readme-stats.vercel.app/api/top-langs/?username=FutureHet&layout=compact&hide_border=true&theme=transparent&title_color=38bdf8&text_color=94a3b8" alt="Top Languages" />
-</div>
-
+### Highlights & Writing
+- **Kaggle Plant Pathology 2021:** Ranked **#82 / 1,600+ teams (Top 5%)** using a PyTorch DenseNet-169 ensemble.
+- **GeeksforGeeks Author:** [*Running Median — Count of Array Elements ≥ 2× Median of k Trailing Elements*](https://www.geeksforgeeks.org/dsa/count-of-array-elements-greater-than-or-equal-to-twice-the-median-of-k-trailing-array-elements/) (streaming heap algorithms & complexity analysis).
