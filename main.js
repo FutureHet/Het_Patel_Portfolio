@@ -101,29 +101,29 @@ updateActiveSection();
 // --- COMMAND PALETTE & GROUNDED AI Q&A ---
 const QA_ENTRIES = [
   {
-    keywords: ["why", "hire", "senior", "ai", "rag", "llm", "document", "textract", "docusign", "genai"],
+    keywords: ["why", "hire", "ai", "rag", "llm", "document", "textract", "docusign", "genai", "pipeline"],
     answer:
-      "At Goldman Sachs, Het architected an AI document-intelligence platform (DocuSign APIs, AWS Textract OCR, LLM services) with tuned vector-search retrieval and context packing across 16,000+ documents and 1,100 client accounts, built human-in-the-loop annotation workflows, and rolled out Devin agentic workflows as team AI lead."
+      "At Goldman Sachs, Het built a Python document-extraction pipeline (DocuSign APIs, AWS Textract OCR, vector search, LLM APIs) across 16,000+ client documents for 1,100 accounts (estimated to save 16,500+ advisor hours annually), paired with a React review workflow that captures corrections as structured evaluation datasets."
   },
   {
     keywords: ["oauth", "oidc", "security", "iam", "auth", "gateway", "impact"],
     answer:
-      "Het designed automated OAuth 2.0/OIDC vendor provisioning and delegate management for 1,000+ business users at Goldman Sachs, cutting unauthorized access attempts by 17% and potential API security incidents by 25%."
+      "Het automated OAuth 2.0/OIDC vendor provisioning and delegate management for 1,000+ internal users at Goldman Sachs, reducing gateway authorization failures by 17%, and added multi-stage request validation and E2E API tests across internal REST gateways."
   },
   {
-    keywords: ["distributed", "soap", "rest", "microservices", "java", "spring", "kafka", "systems"],
+    keywords: ["distributed", "soap", "rest", "microservices", "java", "spring", "kafka", "systems", "backend"],
     answer:
-      "Het led the legacy SOAP-to-REST microservices migration (Java, Spring Boot) with versioned contracts and zero-disruption rollouts, cut CI/CD latency by 20%, and built KafkaEngineSim + earnings-intel."
+      "Het migrated legacy SOAP services to versioned Java/Spring Boot REST microservices with zero unplanned downtime, cut average GitLab CI job duration by 20%, and built KafkaEngineSim and CS-Drive."
+  },
+  {
+    keywords: ["earnings", "xbrl", "sec", "validator", "hybrid"],
+    answer:
+      "earnings-intel separates deterministic XBRL financial math from hybrid RAG (pgvector + Postgres FTS + RRF + bge-reranker-base), enforcing point-in-time filing dates and a strict numeric/citation validator."
   },
   {
     keywords: ["c++", "samsung", "speech", "ml", "pytorch"],
     answer:
-      "At Samsung R&D (Bangalore), Het built C++/Python MFCC feature-extraction pipelines (24 features) on Common Voice audio and trained CNN/TDNN speech models for Bixby, reaching 82% accuracy."
-  },
-  {
-    keywords: ["anthropic", "cert", "mcp", "claude"],
-    answer:
-      "Het holds two Anthropic certifications (Dec 2026): 'Claude Academy: Claude on Google Cloud' (MCP, Claude Code) and 'Claude Academy: AI Fluency: Framework and Foundations'."
+      "At Samsung R&D (Bengaluru), Het built C++/Python audio pipelines extracting 24 MFCC and spectral features from Common Voice datasets, trained CNN/TDNN speech models for Bixby research, and prototyped a vocal-biomarker model."
   }
 ];
 
@@ -133,7 +133,7 @@ const COMMANDS = [
   { label: "03 · Jump to Projects & Interactive Labs", action: () => (location.hash = "#projects") },
   { label: "04 · Jump to Live GitHub Repos", action: () => (location.hash = "#github-live") },
   { label: "05 · Jump to Writing & Engineering Notes", action: () => (location.hash = "#writing") },
-  { label: "06 · Jump to Stack & Anthropic Certifications", action: () => (location.hash = "#skills") },
+  { label: "06 · Jump to Technical Stack", action: () => (location.hash = "#skills") },
   { label: "Download Resume PDF (Het_Patel_Resume.pdf)", action: () => window.open("Het_Patel_Resume.pdf", "_blank", "noreferrer") },
   { label: "Copy Email (hetpatel30401@gmail.com)", action: () => navigator.clipboard?.writeText("hetpatel30401@gmail.com") },
   { label: "Open GitHub (FutureHet)", action: () => window.open("https://github.com/FutureHet", "_blank", "noreferrer") },
@@ -222,14 +222,14 @@ const CASE_STUDIES = {
     tradeoffs:
       "Used structured context-window packing and source-document citation anchors instead of ungrounded free-form summaries so advisors can verify every flagged item in seconds.",
     outcome:
-      "Scaled across 16,000+ documents and 1,100 client accounts with a closed-loop human-in-the-loop dataset.",
+      "Deployed across 16,000+ client documents for 1,100 accounts (estimated to save 16,500+ advisor hours annually) with a closed-loop evaluation dataset.",
     nodes: [
       { id: "n1", x: 10, y: 20, w: 120, h: 48, label: "DocuSign APIs", sub: "Ingestion", why: "Pulls signed multi-page client packets asynchronously with idempotent tracking." },
       { id: "n2", x: 165, y: 20, w: 130, h: 48, label: "AWS Textract", sub: "OCR + Layout", why: "Preserves tables, bounding boxes, and page coordinates for downstream citation pinning." },
-      { id: "n3", x: 330, y: 20, w: 135, h: 48, label: "Vector + Pack", sub: "Retrieval", why: "Tunes retrieval queries and context-window packing to fit dense compliance evidence within token budgets." },
+      { id: "n3", x: 330, y: 20, w: 135, h: 48, label: "Vector Search", sub: "Retrieval", why: "Retrieves relevant document sections and preserves page citations within prompt token budgets." },
       { id: "n4", x: 500, y: 20, w: 125, h: 48, label: "LLM Services", sub: "Extraction", why: "Generates structured findings anchored strictly to source page/snippet citations." },
       { id: "n5", x: 245, y: 104, w: 155, h: 48, label: "Advisor UI", sub: "HITL Review", why: "Surfaces confidence-scored findings so advisors accept/correct directly inline." },
-      { id: "n6", x: 440, y: 104, w: 165, h: 48, label: "Eval / Fine-Tune", sub: "Feedback Loop", why: "Converts advisor corrections into structured datasets to measure model quality over time." }
+      { id: "n6", x: 440, y: 104, w: 165, h: 48, label: "Eval Datasets", sub: "Feedback Loop", why: "Stores advisor corrections as structured evaluation datasets to benchmark prompt and model updates." }
     ],
     edges: [
       [130, 44, 165, 44],
@@ -249,8 +249,8 @@ const CASE_STUDIES = {
       "Consolidated enterprise data access, standardized OAuth 2.0/OIDC security, and onboarded 1,000+ business users.",
     nodes: [
       { id: "s1", x: 10, y: 58, w: 130, h: 52, label: "Consumers", sub: "1,000+ users", why: "Enterprise apps & delegates calling consolidated data-access endpoints." },
-      { id: "s2", x: 175, y: 58, w: 155, h: 52, label: "API Gateway", sub: "OAuth 2.0 / OIDC", why: "Centralizes auth, multi-stage request validation, and versioned routing (-25% incidents)." },
-      { id: "s3", x: 375, y: 16, w: 185, h: 50, label: "REST Microservices", sub: "Java / Spring Boot", why: "High-concurrency target services with clean OpenAPI contracts and incremental adoption." },
+      { id: "s2", x: 175, y: 58, w: 155, h: 52, label: "API Gateway", sub: "OAuth 2.0 / OIDC", why: "Centralizes auth, multi-stage request validation, and versioned routing (-17% gateway auth failures)." },
+      { id: "s3", x: 375, y: 16, w: 185, h: 50, label: "REST Microservices", sub: "Java / Spring Boot", why: "Versioned REST services with clean OpenAPI contracts and incremental consumer adoption." },
       { id: "s4", x: 375, y: 100, w: 185, h: 50, label: "SOAP Adapter", sub: "Legacy Sunset", why: "Maintains backward compatibility during migration so zero consumers break." }
     ],
     edges: [
