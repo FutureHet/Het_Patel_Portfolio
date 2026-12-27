@@ -1,15 +1,13 @@
 %-------------------------
-% Resume: Het Patel — Plain-English Senior SWE / AI Platforms (v3)
-% Goal: "Boring", ultra-clear, zero fluff, zero boastful phrasing.
-% Formula: What I built + exact tech stack + concrete outcome (how measured).
-% Location: New York, NY (as requested).
-% Compiler: Overleaf pdfLaTeX (strictly 1 US Letter page)
+% Resume: Het Patel — Software Engineer (Backend, Infrastructure & Applied AI)
+% Philosophy: Grounded, interview-defensible, zero buzzword inflation, strict reverse-chronological order.
+% Compiler: Overleaf pdfLaTeX / GitHub Actions latex-action (strictly 1 US Letter page)
 %-------------------------
 
 \documentclass[letterpaper,10pt]{article}
 
-\usepackage[margin=0.38in]{geometry}
-\usepackage[scaled=0.91]{helvet}
+\usepackage[margin=0.4in]{geometry}
+\usepackage[scaled=0.92]{helvet}
 \renewcommand{\familydefault}{\sfdefault}
 \usepackage[T1]{fontenc}
 \usepackage[english]{babel}
@@ -28,22 +26,22 @@
 \raggedbottom
 \setlength{\parindent}{0pt}
 \emergencystretch=1.2em
-\linespread{0.96}
+\linespread{0.97}
 
 \titleformat{\section}{
-  \vspace{-9pt}\raggedright\small\bfseries\color{navy}
+  \vspace{-8pt}\raggedright\small\bfseries\color{navy}
 }{}{0em}{\MakeUppercase}[\vspace{-3.5pt}\color{navy}\titlerule \vspace{-4.5pt}]
 
 \newcommand{\expHeader}[4]{
-  \vspace{2.5pt}
-  {\small\textbf{#1} $|$ \textit{#2}} \hfill {\small #3 $|$ #4}\vspace{0.8pt}
+  \vspace{3pt}
+  {\small\textbf{#1} $|$ \textit{#2}} \hfill {\small #3 $|$ #4}\vspace{1pt}
 }
 
 \newcommand{\resumeItemListStart}{
-  \begin{itemize}[leftmargin=0.14in, topsep=0.8pt, itemsep=0.6pt, parsep=0pt]
+  \begin{itemize}[leftmargin=0.14in, topsep=1pt, itemsep=0.8pt, parsep=0pt]
 }
 \newcommand{\resumeItemListEnd}{
-  \end{itemize}\vspace{0.8pt}
+  \end{itemize}\vspace{1pt}
 }
 \newcommand{\resumeItem}[1]{\item\footnotesize{#1}}
 
@@ -52,14 +50,14 @@
 %----------HEADER----------
 \begin{center}
   {\LARGE\bfseries\color{navy} Het Patel}\\[2pt]
-  {\small\textit{Software Engineer $|$ Backend, Distributed Systems \& Applied AI}}\\[1.5pt]
+  {\small\textit{Software Engineer $|$ Backend Systems, Infrastructure \& Applied AI}}\\[1.5pt]
   {\footnotesize
     +1 (315) 335-5753 $|$
     \href{mailto:hetpatel30401@gmail.com}{hetpatel30401@gmail.com} $|$
     \href{https://futurehet.github.io/Het_Patel_Portfolio/}{\underline{Portfolio}} $|$
     \href{https://github.com/FutureHet}{\underline{GitHub}} $|$
     \href{https://linkedin.com/in/het-patel-913877172}{\underline{LinkedIn}} $|$
-    New York, NY
+    Albany, NY (Open to Relocation)
   }
 \end{center}
 \vspace{-6pt}
@@ -67,67 +65,67 @@
 %-----------SUMMARY-----------
 \section{Summary}
 {\footnotesize
-Software Engineer with 3+ years building distributed backend services, identity infrastructure, and applied AI platforms at Goldman Sachs. Shipped LLM/RAG document intelligence across \textbf{16,000+ documents} and \textbf{1,100 client accounts}, led a zero-disruption SOAP-to-REST microservices migration, and automated OAuth 2.0/OIDC provisioning for \textbf{1,000+ users}. Exploring Senior SWE and Applied AI Platform roles owning architecture, retrieval/evaluation pipelines, and reliable production systems.
+Software Engineer at Goldman Sachs with 3 years of experience building Java/Spring Boot backend services, OAuth 2.0/OIDC identity infrastructure, and Python LLM/RAG document pipelines. Focused on reliable service architecture, retrieval and evaluation systems, and developer tooling.
 }
 
 %-----------EXPERIENCE-----------
 \section{Experience}
 
-\expHeader{Goldman Sachs}{Software Engineer, Distributed Systems \& Infrastructure}{New York, NY}{Jan 2024 -- Present}
+\expHeader{Goldman Sachs}{Software Engineer, Distributed Systems \& Infrastructure}{Albany, NY}{Jan 2024 -- Present}
 \resumeItemListStart
-  \resumeItem{Built an AI document-review pipeline in Python using DocuSign APIs, AWS Textract OCR, vector search, and LLM APIs to extract and check fields across \textbf{16,000+ documents} and \textbf{1,100 client accounts}, reducing manual advisor checks.}
-  \resumeItem{Added a web review and annotation workflow (React, REST APIs) so advisors can correct extracted fields with links back to source pages, storing corrections as structured datasets used to evaluate prompt and model updates.}
-  \resumeItem{Migrated legacy SOAP endpoints to RESTful microservices in \textbf{Java and Spring Boot} with versioned API contracts and staged rollouts, keeping downstream callers running at \textbf{99\%+ availability SLA} with zero unplanned downtime.}
-  \resumeItem{Built automated vendor access provisioning and delegate management using \textbf{OAuth 2.0, OIDC, and Java/Spring Boot}, replacing manual entitlement reviews for \textbf{1,000+ business users} and cutting unauthorized access attempts by \textbf{17\%} (measured in gateway access logs).}
-  \resumeItem{Added multi-stage request validation and automated end-to-end API tests across internal REST gateways, reducing potential security incidents by \textbf{25\%} during security reviews.}
-  \resumeItem{Parallelized multi-threaded Linux build steps and removed unused dependencies in \textbf{GitLab CI/CD}, reducing pipeline execution time by \textbf{20\%} (measured by average CI job duration).}
-  \resumeItem{Set up team AI coding workflows (Devin) and built a \textbf{GitLab CI/CD} stage in Python that sends repository code chunks to an internal LLM API and publishes updated documentation to \textbf{GitLab Pages} on every merge to main.}
+  \resumeItem{Built a Python document-extraction pipeline (\textbf{DocuSign APIs, AWS Textract OCR, vector search, LLM APIs}) to automate field extraction and verification across 16,000+ client documents for 1,100 wealth-management accounts, estimated to save \textbf{16,500+ advisor hours annually}.}
+  \resumeItem{Built a human-in-the-loop review workflow (\textbf{React, REST APIs}) enabling advisors to correct extracted fields with deep links to source pages, storing corrections as structured evaluation datasets to benchmark prompt and model updates.}
+  \resumeItem{Migrated legacy SOAP services to versioned \textbf{Java / Spring Boot} REST microservices with backward-compatible API contracts and staged rollouts, transitioning downstream callers with \textbf{zero unplanned downtime}.}
+  \resumeItem{Automated vendor access provisioning and delegate management using \textbf{OAuth 2.0, OIDC, and Java/Spring Boot} for \textbf{1,000+ internal users}, replacing manual entitlement reviews and reducing gateway authorization failures by \textbf{17\%}.}
+  \resumeItem{Implemented multi-stage request validation and automated end-to-end API integration tests across internal REST gateways, catching schema and authorization regressions prior to security review.}
+  \resumeItem{Parallelized multi-threaded Linux build steps and pruned unused dependencies in \textbf{GitLab CI/CD}, cutting average CI job duration by \textbf{20\%}.}
+  \resumeItem{Adopted agentic coding workflows (\textbf{Devin}) across the team and built a Python \textbf{GitLab CI/CD} stage that chunks repository changes, summarizes updates via an internal LLM API, and publishes documentation to \textbf{GitLab Pages} on merge to \texttt{main}.}
 \resumeItemListEnd
 
-\expHeader{AVAIL -- Albany Visualization \& Informatics Lab}{Software Developer}{New York, NY}{Jan--May, Aug--Dec 2023}
+\expHeader{AVAIL -- Albany Visualization \& Informatics Lab}{Software Developer}{Albany, NY}{Jan--May, Aug--Dec 2023}
 \resumeItemListStart
-  \resumeItem{Built traffic-analytics dashboards using \textbf{React, TypeScript, and Nivo} displaying \textbf{10,000+ roadway points} at \textbf{sub-50\,ms} render time (measured in browser DevTools).}
-  \resumeItem{Wrote a congestion-calculation and noise-filtering algorithm in \textbf{Python} over multi-year NY roadway data, improving recurrent pattern recognition by \textbf{29\%} against raw baseline output.}
-  \resumeItem{Implemented recursive graph-traversal \textbf{RBAC} rules to isolate data across nested regions, and migrated the frontend build to \textbf{Vite} with code splitting, cutting production bundle size by \textbf{10\%}.}
+  \resumeItem{Built interactive NY traffic-analytics dashboards (\textbf{React, TypeScript, Nivo}) rendering \textbf{10,000+ roadway data points} at \textbf{sub-50\,ms} client-side frame time.}
+  \resumeItem{Developed a \textbf{Python} congestion-scoring and noise-filtering pipeline over multi-year NY roadway time-series data to separate recurrent bottlenecks from transient sensor noise.}
+  \resumeItem{Implemented recursive graph-traversal \textbf{RBAC} policies to enforce data isolation across nested geographic regions, and migrated the frontend build to \textbf{Vite} with code splitting, reducing production bundle size by \textbf{10\%}.}
 \resumeItemListEnd
 
-\expHeader{Goldman Sachs}{Software Engineer Intern, Ayco Wealth Management}{New York, NY}{Jun -- Aug 2023}
+\expHeader{Goldman Sachs}{Software Engineer Intern, Ayco Wealth Management}{Albany, NY}{Jun -- Aug 2023}
 \resumeItemListStart
-  \resumeItem{Co-built an internal sales-tracking web app using \textbf{React, Spring Boot, and GraphQL (Netflix DGS)}, replacing spreadsheet workflows and reducing API response payload size by \textbf{30\%} (compared against prior REST payloads).}
-  \resumeItem{Automated local development setup with \textbf{Docker} and declarative build scripts so teammates could run and release services consistently.}
+  \resumeItem{Co-built an internal sales-tracking web app (\textbf{React, Spring Boot, Netflix DGS GraphQL}), replacing spreadsheet workflows and reducing API response payload size by \textbf{30\%} compared to prior REST endpoints.}
+  \resumeItem{Containerized local development environments with \textbf{Docker} and declarative build scripts to standardize service startup and releases across the team.}
 \resumeItemListEnd
 
 \expHeader{Samsung R\&D Institute}{R\&D Intern, AI / Speech Processing}{Bengaluru, India}{Jan -- Jul 2022}
 \resumeItemListStart
-  \resumeItem{Built \textbf{C++ and Python} audio pipelines extracting 24 MFCC and spectral features from the Common Voice dataset and trained \textbf{CNN and TDNN} speech models for Bixby, reaching \textbf{82\% validation accuracy} on skewed audio data.}
-  \resumeItem{Built a vocal-signal health-marker prediction prototype in Python designed to feed recommendation experiments for Bixby.}
+  % TODO: Only add a model metric here if it is F1, balanced accuracy, or WER -- avoid reporting raw accuracy on skewed classes.
+  \resumeItem{Built \textbf{C++ and Python} audio preprocessing pipelines extracting 24 MFCC and spectral features from Common Voice datasets, and trained \textbf{CNN and TDNN} speech classification models for Bixby research.}
+  \resumeItem{Prototyped a vocal-biomarker prediction model in \textbf{Python} to support downstream Bixby recommendation experiments.}
 \resumeItemListEnd
 
 %-----------TECHNICAL SKILLS-----------
 \section{Technical Skills}
 {\footnotesize
-\textbf{Languages:} Java, Python, C++, SQL (PostgreSQL, MySQL), TypeScript, JavaScript, Bash\\[1.3pt]
-\textbf{Backend, Security \& Cloud:} Spring Boot, FastAPI, REST APIs, GraphQL (Netflix DGS), SOAP Migration, OAuth 2.0, OIDC, RBAC, AWS (Textract, S3, Lambda), Docker, Kubernetes, Linux, GitLab CI/CD, GitHub Actions, Git, JUnit\\[1.3pt]
-\textbf{AI / ML \& Data:} LLM APIs, RAG, Hybrid Retrieval (RRF, Reranking), Vector Search (\texttt{pgvector}), Prompt Engineering, Evaluation Pipelines, Agentic Workflows, MCP, Claude Code, PyTorch, TensorFlow, Scikit-learn, CNN/TDNN\\[1.3pt]
-\textbf{Frontend:} React, TypeScript, Vite, Nivo
+\textbf{Languages:} Java, Python, SQL (PostgreSQL, MySQL), TypeScript, JavaScript, C++, Bash\\[1.5pt]
+\textbf{Backend \& Infrastructure:} Spring Boot, FastAPI, REST APIs, GraphQL (Netflix DGS), OAuth 2.0, OIDC, RBAC, AWS (Textract, S3, Lambda), Docker, Kubernetes, Linux, GitLab CI/CD, GitHub Actions, JUnit, Git\\[1.5pt]
+\textbf{AI / ML \& Retrieval:} LLM APIs, RAG, Hybrid Search (BM25, \texttt{pgvector}, RRF, Reranking), Evaluation Pipelines, Prompt Engineering, Agentic Workflows (MCP, Claude Code), PyTorch, TensorFlow, Scikit-learn\\[1.5pt]
+\textbf{Frontend:} React, TypeScript, Vite, Canvas 2D, Nivo
 }
 \vspace{1.5pt}
 
 %-----------PROJECTS-----------
 \section{Selected Projects \& Publications}
 \resumeItemListStart
-  \resumeItem{\textbf{\href{https://github.com/FutureHet/earnings-intel}{earnings-intel}} $|$ \textit{Python, FastAPI, PostgreSQL/pgvector, XBRL, Hybrid RAG} --- SEC filing analyzer combining deterministic XBRL metrics with hybrid RAG (BM25/FTS + \texttt{pgvector} + RRF + \texttt{bge-reranker-base}), a numeric/citation validator, and CI checks (\texttt{ruff}, \texttt{mypy --strict}, \texttt{pytest}).}
-  \resumeItem{\textbf{\href{https://futurehet.github.io/cs-drive/}{CS-Drive}} $|$ \textit{JavaScript ES Modules, Canvas 2D, SVG} --- Interactive 6-track CS/AI learning app with \textbf{17 live simulators} (CNN, Transformer attention, RAG, gradient descent, K-Means, MLP, Dijkstra/A*, Kafka log, consistent hashing, LSM vs. B+Tree, MVCC, TLS 1.3/QUIC, LRU/Bloom filter).}
-  \resumeItem{\textbf{\href{https://futurehet.github.io/KafkaEngineSim/}{KafkaEngineSim}} $|$ \textit{TypeScript, React, Vite} --- Browser simulator modeling Kafka brokers, partitions, controller failover, leadership rebalancing, and consumer-group offset lag.}
+  \resumeItem{\textbf{\href{https://github.com/FutureHet/earnings-intel}{earnings-intel}} $|$ \textit{Python, FastAPI, PostgreSQL/pgvector, XBRL, Hybrid RAG} --- SEC filing analyzer combining deterministic XBRL metrics with hybrid retrieval (BM25/FTS + \texttt{pgvector} + RRF + \texttt{bge-reranker-base}), a numeric/citation validator, and strict CI checks (\texttt{ruff}, \texttt{mypy --strict}, \texttt{pytest}).}
+  \resumeItem{\textbf{\href{https://futurehet.github.io/cs-drive/}{CS-Drive}} $|$ \textit{JavaScript ES Modules, Canvas 2D, SVG} --- Interactive 6-track CS/AI learning application with \textbf{17 live simulators} (CNN, Transformer attention, RAG, gradient descent, K-Means, MLP, Dijkstra/A*, Kafka log, consistent hashing, LSM vs. B+Tree, MVCC, TLS 1.3/QUIC, LRU/Bloom filter).}
+  \resumeItem{\textbf{\href{https://futurehet.github.io/KafkaEngineSim/}{KafkaEngineSim}} $|$ \textit{TypeScript, React, Vite} --- Interactive browser simulator modeling Kafka brokers, partitions, controller failover, leader rebalancing, and consumer-group offset lag.}
   \resumeItem{\textbf{Kaggle \& Writing:} Plant Pathology 2021 (\textbf{\#82 / 1,600+ teams, Top 5\%}, PyTorch DenseNet-169); Author, \href{https://www.geeksforgeeks.org/dsa/count-of-array-elements-greater-than-or-equal-to-twice-the-median-of-k-trailing-array-elements/}{\textit{``Running Median''}} (GeeksforGeeks).}
 \resumeItemListEnd
 
 %-----------EDUCATION-----------
-\section{Education \& Certifications}
+\section{Education}
 {\footnotesize
-\textbf{M.S. Computer Science}, University at Albany, SUNY $|$ GPA: \textbf{3.97/4.0} (Dean's Merit Scholarship) \hfill \textbf{Dec 2023}\\[1.3pt]
-\textbf{B.Tech. Computer Science \& Engineering}, Nirma University, India $|$ GPA: \textbf{7.93/10.0} \hfill \textbf{Jun 2022}\\[1.3pt]
-\textbf{Certifications (Dec 2026):} Anthropic -- \textit{Claude on Google Cloud} (MCP, Claude Code), \textit{AI Fluency: Framework and Foundations}; Oracle -- \textit{Oracle Agentic AI Foundations Associate}
+\textbf{M.S. Computer Science}, University at Albany, SUNY $|$ GPA: \textbf{3.97/4.0} (Dean's Merit Scholarship) \hfill \textbf{Dec 2023}\\[1.5pt]
+\textbf{B.Tech. Computer Science \& Engineering}, Nirma University, India $|$ GPA: \textbf{7.93/10.0} \hfill \textbf{Jun 2022}
 }
 
 \end{document}
